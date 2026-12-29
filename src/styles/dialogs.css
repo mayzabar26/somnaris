@@ -1,0 +1,341 @@
+/* ---------------------------------------------------------------------------
+   Native <dialog> modals
+--------------------------------------------------------------------------- */
+.modal {
+  width: min(100% - 28px, 600px);
+  max-height: min(100dvh - 28px, 920px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: clamp(22px, 3vw, 30px);
+  background: linear-gradient(
+    172deg,
+    color-mix(in srgb, var(--bg) 92%, #fff 8%) 0%,
+    color-mix(in srgb, var(--bg-alt) 72%, var(--bg)) 100%
+  );
+  color: var(--text);
+  box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.55);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.modal--lg {
+  width: min(100% - 28px, 680px);
+}
+
+.modal[open] {
+  animation: modalIn 0.5s var(--ease-out) both;
+}
+
+.modal::backdrop {
+  background: color-mix(in srgb, #070915 58%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: backdropIn 0.4s ease both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal__panel {
+  position: relative;
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    transform 0.45s var(--ease-spring),
+    background-color 0.3s ease;
+}
+
+.modal__close:hover {
+  transform: rotate(90deg);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal__title {
+  padding-right: 44px;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.66rem, 3.2vw, 2.16rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.modal__intro {
+  margin-bottom: 18px;
+  max-width: 54ch;
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* ---------------------------------------------------------------------------
+   Contact form
+--------------------------------------------------------------------------- */
+.form-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.form-notice svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form__field {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.form__field label {
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.form__field input,
+.form__field select,
+.form__field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  background: color-mix(in srgb, var(--surface-strong) 84%, transparent);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.form__field input::placeholder,
+.form__field textarea::placeholder {
+  color: color-mix(in srgb, var(--soft) 80%, transparent);
+}
+
+.form__field input:hover,
+.form__field select:hover,
+.form__field textarea:hover {
+  border-color: color-mix(in srgb, var(--text) 42%, transparent);
+}
+
+.form__field input:focus,
+.form__field select:focus,
+.form__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.form__field textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.form__field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.form__field [aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 26%, transparent);
+}
+
+.form__error {
+  color: var(--error);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.select-wrap select option {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.select-wrap__icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  color: var(--soft);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.form__submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Success state */
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.contact-success__icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--accent) 45%, #fff), var(--accent));
+  color: var(--btn-text);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.contact-success__icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.2;
+}
+
+.contact-success .modal__title {
+  padding-right: 0;
+  margin-top: 20px;
+}
+
+.contact-success .modal__intro {
+  margin-bottom: 0;
+}
+
+.contact-success__close {
+  margin-top: 22px;
+}
+
+/* ---------------------------------------------------------------------------
+   Legal documents
+--------------------------------------------------------------------------- */
+.legal .placeholder-badge {
+  margin-bottom: 14px;
+}
+
+.legal__sections {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.legal__section {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.legal__section h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.legal__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.legal__section p {
+  color: var(--soft);
+  font-size: 0.92rem;
+  line-height: 1.68;
+}
+
+@media (max-width: 560px) {
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__panel {
+    padding: 24px 18px 22px;
+  }
+}
