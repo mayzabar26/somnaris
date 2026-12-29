@@ -250,7 +250,9 @@
 --------------------------------------------------------------------------- */
 .dial {
   position: relative;
-  z-index: 2;
+  /* Above the floating shapes (z-index 3) so the station chips always stay
+     legible, even when a wider label in another language reaches a float. */
+  z-index: 4;
   width: var(--dial-size);
   aspect-ratio: 1;
   animation: dialIn 1.4s var(--ease-out) 0.3s both;

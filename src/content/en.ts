@@ -18,6 +18,17 @@ export const en = {
     tagline: 'Children’s sleep management',
   },
 
+  moods: {
+    morning: 'Morning',
+    daylight: 'Daylight',
+    afternoon: 'Afternoon',
+    golden: 'Golden Hour',
+    sunset: 'Sunset',
+    twilight: 'Twilight',
+    evening: 'Early Night',
+    night: 'Night',
+  },
+
   a11y: {
     skipToContent: 'Skip to main content',
     primaryNav: 'Primary',
@@ -56,6 +67,7 @@ export const en = {
   },
 
   hero: {
+    phase: 'Morning',
     eyebrow: 'Children’s sleep management',
     titleLine1: ['Better Sleep for ', 'Little Ones.'],
     titleLine2: ['More Peace for the ', 'Whole Family.'],

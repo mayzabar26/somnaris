@@ -255,7 +255,7 @@ function MobileMenu({ onClose, onNavigate, onContact }: MobileMenuProps) {
                     <span className="mobile-menu__label">{item.label}</span>
                     <span className="mobile-menu__mood">
                       <Icon name={meta.icon} />
-                      {meta.label}
+                      {content.moods[item.mood]}
                     </span>
                     <Icon name="arrowUpRight" className="mobile-menu__arrow" />
                   </a>

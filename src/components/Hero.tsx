@@ -54,7 +54,7 @@ export function Hero({ onOpenContact }: HeroProps) {
             </span>
             <span>{hero.eyebrow}</span>
             <span className="phase-tag__sep" aria-hidden="true" />
-            <span className="phase-tag__time">Morning</span>
+            <span className="phase-tag__time">{hero.phase}</span>
           </p>
 
           <h1 id="hero-title" className="hero__title">

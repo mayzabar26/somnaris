@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { content } from '../content'
 import { useDaySnapshot } from '../hooks/useDaySnapshot'
 import { MOOD_META } from '../theme/moods'
 import { Icon } from './Icons'
@@ -28,7 +29,7 @@ export function DayClock() {
       </span>
       <span className="day-clock__time">{clock}</span>
       <span className="day-clock__sep" />
-      <span className="day-clock__label">{meta.label}</span>
+      <span className="day-clock__label">{content.moods[mood]}</span>
     </div>
   )
 }

@@ -418,8 +418,10 @@
   color: var(--soft);
 }
 
-/* Responsive header */
-@media (max-width: 1060px) {
+/* Responsive header
+   The full nav + CTA pill needs ~1205px of viewport with the Portuguese labels,
+   so it collapses to the menu button a little earlier than the layout grid. */
+@media (max-width: 1240px) {
   .site-nav {
     display: none;
   }
