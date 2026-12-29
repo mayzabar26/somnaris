@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somnaris · Wireframes do aplicativo</title>
+<meta name="description" content="Wireframes de média fidelidade para o aplicativo da Somnaris, criados a partir da identidade do site e das ferramentas do protótipo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M20.4 3.2a13 13 0 1 0 8.4 22.2A10.8 10.8 0 1 1 20.4 3.2Z' fill='%23C4683F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECE2; --paper-2:#FAF6EF; --screen:#FBF8F2; --card:#FFFFFF;
+  --ink:#2B2620; --ink-2:#575046; --muted:#8B8274;
+  --line:#CFC5B4; --line-2:#E6DFD2;
+  --fill:#ECE5D8; --fill-2:#E1D8C8; --fill-3:#CFC4B1;
+  --accent:#C4683F; --accent-ink:#9C4B29; --accent-soft:#F3DCCD;
+  --indigo:#3B3F6B; --indigo-soft:#E3E4EF;
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 30px 60px -34px rgba(43,38,32,.5), 0 8px 18px -12px rgba(43,38,32,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-ui); color:var(--ink); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 6% -4%, rgba(236,170,120,.32), transparent 62%),
+    radial-gradient(1000px 640px at 100% 0%, rgba(183,166,240,.20), transparent 62%),
+    radial-gradient(900px 700px at 50% 108%, rgba(60,64,110,.16), transparent 60%),
+    var(--paper);
+  min-height:100vh;
+  line-height:1.4;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  background-size:220px 220px;
+}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic--fill{fill:currentColor;stroke:none}
+
+/* ============================== Board ============================== */
+.board{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:clamp(28px,5vw,72px) clamp(16px,4vw,56px) 64px}
+.board-head{max-width:860px;margin-bottom:clamp(28px,4vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.board-head h1{font-family:var(--font-display);font-weight:420;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.03em;margin-top:22px}
+.board-head h1 em{font-style:italic;font-weight:400;color:var(--accent-ink)}
+.lede{margin-top:20px;font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.65;color:var(--ink-2);max-width:66ch}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none}
+.meta-chips li{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);font-size:12px;font-weight:600;color:var(--ink-2)}
+.meta-chips b{font-weight:800;color:var(--ink)}
+
+/* ---------- System panels ---------- */
+.system{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-bottom:clamp(44px,6vw,80px)}
+.panel{background:var(--paper-2);border:1px solid var(--line-2);border-radius:24px;padding:22px 22px 20px;min-width:0}
+.panel--wide{grid-column:1 / -1}
+.panel h3{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h3::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sw i{display:block;height:46px;border-radius:13px;border:1px solid rgba(43,38,32,.14)}
+.sw b{display:block;font-size:10.5px;font-weight:800;margin-top:7px;line-height:1.2}
+.sw span{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.type{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.type__a{display:flex;flex-direction:column;gap:1px;min-width:0}
+.type__big{font-family:var(--font-display);font-size:30px;line-height:1.05;font-weight:480;letter-spacing:-.02em}
+.type__a b{font-size:11px;font-weight:800;margin-top:5px}
+.type__a span:last-child{font-size:10px;color:var(--muted)}
+.navmap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.navmap__col{min-width:0}
+.navmap__tabs,.navmap__more{list-style:none;display:flex;flex-direction:column;gap:4px}
+.navmap__tabs li{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:11px;background:var(--card);border:1px solid var(--line-2);font-size:12px;font-weight:700;color:var(--ink)}
+.navmap__tabs li .ic{width:15px;height:15px;color:var(--accent)}
+.navmap__tabs em{margin-left:auto;font-style:normal;font-weight:600;font-size:10px;color:var(--muted);white-space:nowrap}
+.navmap__tabs li i{margin-left:2px;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:var(--accent);color:#fff;font-size:8.5px;font-weight:800;font-style:normal;display:grid;place-items:center}
+.navmap__more li{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:11px;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--ink-2)}
+.navmap__more li .ic{width:14px;height:14px;color:var(--muted)}
+.navmap p{margin-top:10px;font-size:11px;line-height:1.5;color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 22px}
+.leg{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-2);min-width:0}
+.leg__s{flex:none;width:64px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--card)}
+.leg__s .btn{margin:0;padding:5px 10px;font-size:9px;pointer-events:none}
+.leg__s--sk{display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:stretch;padding:0 8px}
+.leg__s--sk i{display:block;height:5px;border-radius:4px;background:var(--fill-2)}
+.leg__s--img{background:linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),linear-gradient(to bottom right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),var(--fill)}
+.leg__s--dash{border:1.2px dashed var(--line);background:transparent;font-size:9px;font-weight:700;color:var(--muted);text-align:center;padding:0 4px}
+.leg__s--act{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-size:9px;font-weight:800}
+.leg__s--ink{background:var(--ink);border-color:var(--ink)}
+.leg__s--ink i{width:34px;height:5px;border-radius:4px;background:rgba(251,247,240,.85)}
+.leg__s--ghost{background:transparent;border-color:var(--line)}
+.leg__s--ghost i{width:34px;height:5px;border-radius:4px;background:var(--fill-3)}
+.decisions{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 26px}
+.decisions li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.decisions li::before{content:'';position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.decisions b{color:var(--ink);font-weight:800}
+
+/* ---------- Sections ---------- */
+.board-section{margin-bottom:clamp(44px,6vw,76px);scroll-margin-top:24px}
+.sec-head{margin-bottom:26px;max-width:760px}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 9px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.sec-tag .ic{width:14px;height:14px;color:var(--accent)}
+.sec-tag i{width:1px;height:10px;background:var(--line)}
+.sec-tag span:last-child{color:var(--muted)}
+.sec-head h2{font-family:var(--font-display);font-weight:450;font-size:clamp(1.7rem,2.6vw,2.3rem);letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+.sec-head p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.frames{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px 30px}
+.frames--2x2{display:grid;grid-template-columns:repeat(2,minmax(0,352px));justify-content:center;align-items:start;gap:44px 30px}
+
+/* ---------- Frame figure ---------- */
+.wf{flex:0 0 352px;width:352px;max-width:100%;margin:0;display:flex;flex-direction:column;gap:12px}
+.wf__head{display:flex;align-items:baseline;gap:8px;padding:0 4px}
+.wf__num{font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--accent-ink);min-width:22px}
+.wf__head h3{font-family:var(--font-display);font-weight:560;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.tag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.notes{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.5;color:var(--ink-2);padding:0 4px}
+.notes li{position:relative;padding-left:14px}
+.notes li::before{content:'';position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.notes b{color:var(--ink);font-weight:800}
+
+/* ---------- Phone ---------- */
+.phone{position:relative;width:100%;max-width:352px;margin:0 auto;aspect-ratio:390 / 844;background:#241f1a;border-radius:42px;padding:9px;box-shadow:var(--shadow);overflow:hidden}
+.phone__screen{position:absolute;inset:9px;border-radius:33px;overflow:hidden;background:var(--screen);display:flex;flex-direction:column;font-size:11px;color:var(--ink)}
+
+/* status bar */
+.sb{display:flex;align-items:center;justify-content:space-between;padding:11px 22px 5px;flex:none;font-size:10px;font-weight:800;color:var(--ink)}
+.sb-ic{width:36px;height:12px;color:var(--ink)}
+
+/* app bar */
+.appbar{display:flex;align-items:center;gap:8px;padding:2px 16px 8px;flex:none;min-height:38px}
+.appbar .title{font-family:var(--font-display);font-weight:560;font-size:19px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.appbar .spacer{flex:1}
+.appbar .back{display:inline-flex;align-items:center;gap:1px;font-size:10.5px;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.appbar .back .ic{width:14px;height:14px}
+.appbar--brand .brand-ic{width:22px;height:22px;color:var(--accent)}
+.appbar--brand .brand-t{font-family:var(--font-display);font-weight:600;font-size:17.5px;letter-spacing:-.01em}
+.icon-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
+.icon-btn .ic{width:14px;height:14px}
+.icon-btn .dot{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--card)}
+
+/* body */
+.screen-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:2px 14px 8px}
+.h-greet{font-family:var(--font-display);font-weight:560;font-size:19px;letter-spacing:-.01em;line-height:1.12}
+.sub{font-size:9.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.t{font-size:11px;line-height:1.35;color:var(--ink-2)}
+.t b{color:var(--ink);font-weight:800}
+.m{font-size:9.5px;line-height:1.4;color:var(--muted)}
+.b{font-weight:800;color:var(--ink)}
+
+/* buttons, chips, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--ink);color:#FBF7F0;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap}
+.btn .ic{width:13px;height:13px;stroke-width:2}
+.btn--ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn--block{width:100%}
+.btn--sm{padding:6px 10px;font-size:10px}
+.row2{display:flex;gap:7px;align-items:center}
+.row2 .btn{flex:1}
+.row2--tight .btn{padding:6px 8px;font-size:9.5px;gap:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips--scroll{flex-wrap:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:8.5px;font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:.01em}
+.chip--accent{background:var(--accent-soft);color:var(--accent-ink)}
+.chip--indigo{background:var(--indigo-soft);color:var(--indigo)}
+.chip--ghost{border:1px solid var(--line);color:var(--ink-2)}
+.chip--fill{background:var(--fill);color:var(--ink-2)}
+.chip--active{background:var(--ink);color:#FBF7F0}
+.chip--filter{border:1px solid var(--line);color:var(--ink-2);background:var(--card);padding:5px 10px}
+.flabel{display:block;font-size:8.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.field{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:10.5px;color:var(--ink);min-height:32px}
+.field .ph{color:var(--muted)}
+.field .spacer{flex:1}
+.field .ic{width:13px;height:13px;color:var(--muted)}
+.field--area{min-height:48px;align-items:flex-start;color:var(--muted);font-size:10px;line-height:1.4}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg--3{grid-template-columns:repeat(3,1fr)}
+.seg span{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:10px;padding:7px 4px;font-size:10px;font-weight:700;color:var(--ink-2);background:var(--card);white-space:nowrap}
+.seg span .ic{width:12px;height:12px}
+.seg .on{background:var(--ink);border-color:var(--ink);color:#FBF7F0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper span{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--ink);background:var(--card);line-height:1}
+.stepper b{font-family:var(--font-display);font-size:17px;font-weight:560;min-width:16px;text-align:center}
+
+/* cards, rows */
+.card{border:1px solid var(--line-2);border-radius:15px;background:var(--card);padding:10px 11px;min-width:0}
+.card--flat{background:transparent;border-style:dashed}
+.card__t{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ink);line-height:1.2}
+.card__t .ic{width:14px;height:14px;color:var(--accent)}
+.card__t .spacer{flex:1}
+.card__t em{font-style:normal;font-weight:700;font-size:9px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.row:first-child{padding-top:5px}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .g{flex:1;min-width:0}
+.row .chev{width:13px;height:13px;color:var(--muted);flex:none}
+.row .name{display:block;font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{display:block;font-size:9px;color:var(--muted);line-height:1.3;margin-top:1px}
+.meta--one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r{text-align:right;flex:none}
+.row .r b{display:block;font-family:var(--font-display);font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.1}
+.row .r span{display:block;font-size:8.5px;color:var(--muted);margin-top:1px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--fill-2);border:1px solid var(--line-2);display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--ink-2);flex:none;letter-spacing:.02em}
+.av--lg{width:42px;height:42px;font-size:11.5px}
+.av--accent{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.tile{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--fill);color:var(--ink-2)}
+.tile .ic{width:15px;height:15px}
+.tile--accent{background:var(--accent-soft);color:var(--accent-ink)}
+.tile--indigo{background:var(--indigo-soft);color:var(--indigo)}
+.tile--sm{width:24px;height:24px;border-radius:8px}
+.tile--sm .ic{width:13px;height:13px}
+.time{font-size:9.5px;font-weight:800;padding:5px 5px;border-radius:8px;background:var(--fill);color:var(--ink);flex:none;min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.badge{position:absolute;top:-4px;right:-9px;min-width:12px;height:12px;padding:0 3px;border-radius:99px;background:var(--accent);color:#fff;font-size:7px;font-weight:800;display:grid;place-items:center;font-style:normal;line-height:1}
+.badge--inline{position:static;display:inline-grid;min-width:15px;height:15px;font-size:8px}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kpis--3{grid-template-columns:repeat(3,1fr)}
+.kpis--3 .kpi .k{font-size:7.5px;letter-spacing:.03em;gap:0}
+.kpis--3 .kpi .k .ic{display:none}
+.kpi{border:1px solid var(--line-2);border-radius:13px;background:var(--card);padding:7px 9px;min-width:0}
+.kpi .k{display:flex;align-items:center;gap:4px;font-size:8px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k .ic{width:11px;height:11px;color:var(--accent)}
+.kpi .v{font-family:var(--font-display);font-size:18px;font-weight:560;line-height:1.05;margin-top:2px;letter-spacing:-.01em;white-space:nowrap}
+.kpi .n{font-size:8.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .n b{color:var(--accent-ink);font-weight:800}
+
+/* progress */
+.progress{height:5px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.progress-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.progress-row .progress{flex:1;margin-top:0}
+.progress-row b{font-family:var(--font-display);font-size:11.5px;font-weight:600}
+
+/* image placeholder */
+.img{background:linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),linear-gradient(to bottom right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),var(--fill);border:1px solid var(--line-2);border-radius:11px;display:grid;place-items:center;color:var(--muted);position:relative;overflow:hidden;flex:none}
+.img .ic{width:22px;height:22px;background:var(--fill);border-radius:8px;padding:3px;box-sizing:content-box}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;margin-top:6px}
+.chart text{font-family:var(--font-ui);font-weight:700;fill:var(--muted)}
+.chart-foot{display:flex;justify-content:space-between;gap:6px;font-size:8.5px;color:var(--muted);font-weight:700;margin-top:2px;white-space:nowrap}
+.chart-foot b{color:var(--ink);font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:5px;height:66px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;min-width:0}
+.bar b{font-size:7.5px;font-weight:800;color:var(--muted)}
+.bar i{display:block;width:100%;max-width:20px;border-radius:5px 5px 2px 2px;background:var(--fill-3)}
+.bar--hi i{background:var(--accent)}
+.bar--hi b{color:var(--accent-ink)}
+.bar span{font-size:8px;color:var(--muted);font-weight:700}
+
+/* timeline */
+.tl{position:relative;margin-top:8px}
+.tl::before{content:'';position:absolute;left:45px;top:14px;bottom:16px;width:1px;background:var(--line-2)}
+.tl__i{display:flex;gap:10px;align-items:flex-start;padding:5px 0;position:relative}
+.tl__i > span:last-child{flex:1;min-width:0}
+.tl__t{width:32px;text-align:right;font-size:9.5px;font-weight:800;color:var(--accent-ink);flex:none;padding-top:1px;font-variant-numeric:tabular-nums}
+.tl__d{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;margin-top:3px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card)}
+.tl__n{display:block;font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.25}
+.tl__m{display:block;font-size:9px;color:var(--muted);line-height:1.3;margin-top:1px}
+
+/* checklist */
+.check{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line-2);font-size:10px;line-height:1.35;color:var(--ink)}
+.check:last-child{border-bottom:0}
+.check--done{color:var(--muted)}
+.box{width:13px;height:13px;border-radius:4px;border:1.3px solid var(--line);flex:none;margin-top:1px;display:grid;place-items:center;color:#FBF7F0}
+.box--on{background:var(--accent);border-color:var(--accent)}
+.box .ic{width:9px;height:9px;stroke-width:2.6}
+
+/* plans */
+.plans{display:flex;gap:8px;overflow:hidden}
+.plan{flex:none;width:134px;border:1px solid var(--line-2);border-radius:14px;background:var(--card);padding:9px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.plan--sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.plan .age{font-family:var(--font-display);font-size:12.5px;font-weight:560;line-height:1.15;margin-top:3px}
+.plan .nm{font-size:8.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:2px 6px;align-self:flex-start}
+.plan .ds{font-size:8.5px;color:var(--muted);line-height:1.4}
+.plan .sel{font-size:8px;font-weight:800;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.07em}
+.pager{display:flex;gap:4px;justify-content:center;margin-top:1px}
+.pager i{width:5px;height:5px;border-radius:99px;background:var(--fill-3)}
+.pager i.on{width:14px;background:var(--accent)}
+
+/* chat */
+.chat-head{display:flex;align-items:center;gap:8px;padding:2px 14px 9px;border-bottom:1px solid var(--line-2);flex:none}
+.chat-head .name{font-size:11px;font-weight:800;line-height:1.2}
+.chat-head .meta{font-size:9px;color:var(--muted)}
+.msgs{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:10px 14px 6px;overflow:hidden}
+.day{align-self:center;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--fill);padding:3px 9px;border-radius:99px;margin-bottom:2px}
+.bubble{max-width:80%;padding:7px 10px 5px;border-radius:14px;font-size:10.5px;line-height:1.4;background:var(--card);border:1px solid var(--line-2);color:var(--ink-2)}
+.bubble span{display:block;font-size:7.5px;color:var(--muted);margin-top:2px;text-align:right}
+.bubble--them{align-self:flex-start;border-bottom-left-radius:5px}
+.bubble--me{align-self:flex-end;background:var(--ink);border-color:var(--ink);color:#F8F2E8;border-bottom-right-radius:5px}
+.bubble--me span{color:rgba(248,242,232,.62)}
+.quick{display:flex;gap:5px;flex-wrap:wrap;padding:4px 14px 6px;flex:none}
+.quick span{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:9px;font-weight:700;color:var(--ink-2);background:var(--card);white-space:nowrap}
+.composer{display:flex;gap:7px;align-items:center;padding:7px 14px 4px;border-top:1px solid var(--line-2);flex:none}
+.composer .field{flex:1;border-radius:99px;padding:7px 12px}
+.send{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#FBF7F0;display:grid;place-items:center;flex:none}
+.send .ic{width:14px;height:14px}
+
+/* content cards */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ccard{border:1px solid var(--line-2);border-radius:14px;background:var(--card);padding:7px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ccard .img{height:56px;border-radius:9px}
+.ccard .ct{font-family:var(--font-display);font-size:12px;font-weight:560;line-height:1.2;letter-spacing:-.005em;color:var(--ink);margin-top:1px}
+.ccard .cf{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:var(--muted);font-weight:700;margin-top:auto;padding-top:2px}
+.ccard .cf b{color:var(--accent-ink);font-weight:800}
+
+/* article */
+.article{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:2px 16px 8px}
+.article h4{font-family:var(--font-display);font-weight:560;font-size:20px;line-height:1.12;letter-spacing:-.015em}
+.article .img{height:84px}
+.ln{height:6px;border-radius:6px;background:var(--fill)}
+.lns{display:flex;flex-direction:column;gap:5px}
+.tipbox{background:var(--paper-2);border:1px solid var(--line-2);border-radius:13px;padding:9px 10px}
+.tipbox .card__t{margin-bottom:4px}
+.article-foot{padding:6px 16px 6px;border-top:1px solid var(--line-2);flex:none;background:var(--screen)}
+
+/* tabbar */
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-2);background:var(--screen);padding:7px 4px 4px;margin-top:auto;flex:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7.5px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.tab .ic{width:17px;height:17px}
+.tab--on{color:var(--accent-ink)}
+.tab--on .ic{stroke-width:2.1}
+.tab__i{position:relative;display:grid;place-items:center}
+.home-ind{height:15px;display:grid;place-items:center;flex:none}
+.home-ind i{width:92px;height:3.5px;border-radius:99px;background:var(--ink);opacity:.82}
+
+/* sheets */
+.ghost{position:absolute;inset:0;display:flex;flex-direction:column}
+.ghost__body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:2px 14px 10px}
+.dim{position:absolute;inset:0;background:rgba(36,31,26,.44)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:9px 16px 0;display:flex;flex-direction:column;gap:9px;box-shadow:0 -22px 44px -22px rgba(24,18,12,.55)}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--fill-3);margin:0 auto 2px;flex:none}
+.sheet__head{display:flex;align-items:flex-start;gap:8px}
+.sheet__head h4{font-family:var(--font-display);font-weight:560;font-size:19px;line-height:1.1;letter-spacing:-.01em;flex:1}
+.sheet__head .icon-btn{width:26px;height:26px;margin-top:-2px}
+.sheet .home-ind{height:19px}
+.sheet .btn--block{margin-top:2px}
+
+/* footer */
+.board-foot{margin-top:clamp(24px,4vw,48px);padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:12px;color:var(--muted);line-height:1.6}
+.board-foot b{color:var(--ink)}
+
+@media (max-width:900px){
+  .system{grid-template-columns:1fr}
+  .navmap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .type{grid-template-columns:1fr 1fr}
+  .navmap{grid-template-columns:1fr}
+  .frames{gap:36px 0}
+  .frames--2x2{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 0}
+}
+@media (max-width:380px){
+  .phone{zoom:.92}
+}
+@media print{
+  body{background:#fff}
+  body::before{display:none}
+  .frames,.frames--2x2{display:grid;grid-template-columns:repeat(2,352px);justify-content:center;gap:26px 18px}
+  .wf{break-inside:avoid;page-break-inside:avoid}
+  .system{break-inside:avoid}
+  .panel,.card,.phone{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== Icon sprite ============================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <path d="M20.4 3.2a13 13 0 1 0 8.4 22.2A10.8 10.8 0 1 1 20.4 3.2Z"/>
+    <path d="M22.6 8.4l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z" opacity=".85"/>
+  </symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3.8v2.4"/><path d="M5.4 7.2l1.7 1.7"/><path d="M18.6 7.2l-1.7 1.7"/><path d="M2.8 13.6h1.8"/><path d="M19.4 13.6h1.8"/><path d="M3 17.2h18"/><path d="M7.2 17.2a4.8 4.8 0 0 1 9.6 0"/><path d="M8.6 20.8h6.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.9v2.2"/><path d="M12 18.9v2.2"/><path d="M2.9 12H5.1"/><path d="M18.9 12h2.2"/><path d="M5.6 5.6l1.6 1.6"/><path d="M16.8 16.8l1.6 1.6"/><path d="M18.4 5.6l-1.6 1.6"/><path d="M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17.2h18"/><path d="M7.5 17.2a4.5 4.5 0 1 1 9 0"/><path d="M12 3.4v2.2"/><path d="M5.6 6.2l1.5 1.5"/><path d="M18.4 6.2l-1.5 1.5"/><path d="M8.6 20.8h6.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.6 8.6 0 1 1 9.5 3.8a6.9 6.9 0 0 0 10.7 10.6Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.8 11 12 4.2 20.2 11v8a1.3 1.3 0 0 1-1.3 1.3h-4.4v-5.4H9.5v5.4H5.1A1.3 1.3 0 0 1 3.8 19Z"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="2.7"/><path d="M3.6 19.4c0-3 2.3-5.1 5.4-5.1s5.4 2.1 5.4 5.1"/><circle cx="16.9" cy="11" r="2"/><path d="M14.6 19.4c.1-2.3 1.4-3.9 3.4-3.9 1.2 0 2.2.5 2.9 1.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.6"/><path d="M3.8 9.8h16.4M8.2 3.2v3.6M15.8 3.2v3.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v6.8a2.6 2.6 0 0 1-2.6 2.6h-5.2L8 20v-4H6.6A2.6 2.6 0 0 1 4 13.4Z"/><path d="M8.4 8.6h7.2"/><path d="M8.4 11.6h4.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.4 4.4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 16.2v-5a5.8 5.8 0 0 1 11.6 0v5l1.4 2.6H4.8ZM10 21.4a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.2v13.6"/><path d="M5.2 12h13.6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.4 5.6 6.4 6.4-6.4 6.4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m14.6 5.6-6.4 6.4 6.4 6.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.8 12.6l4.8 4.8 9.6-10.6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2 2.9 19.8h18.2Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.2l4.6-4.9 3.4 2.9 6.9-8.6"/><path d="M14.8 8.6h4.1v4.1"/><path d="M4 21.2h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.4 15.6 4.4 10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5.2 4.8A1.6 1.6 0 0 1 6.8 3.2h12v14.6H6.8a1.6 1.6 0 0 0-1.6 1.6Z"/><path d="M5.2 18.8a1.6 1.6 0 0 0 1.6 1.6h12v-2.6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.2" y="6" width="17.6" height="12.6" rx="2.8"/><path d="M3.2 10h17.6M16.2 14.6h.01"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.4" y="4.6" width="13.2" height="16.4" rx="2.4"/><path d="M9.4 4.6a2.6 2.6 0 0 1 5.2 0M9 12.6l2 2 4-4.2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.6 3.4 10 14M20.6 3.4l-6.4 17.2-3.5-7.1L3.6 9.8Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 1.8"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10.6 4.2l1.6 4.3 4.3 1.5-4.3 1.6-1.6 4.3-1.6-4.3L4.7 10l4.3-1.5Z"/><path d="M18.2 14.3l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V5.8Z"/><path d="M9.1 11.9l2.1 2.1 3.8-4.2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 10 5.5 20 4.5c-.8 10-6.5 15-14.5 14.5M5 19c2-5 5.5-8.5 10-10.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.2 17.6V6.2l9.4-1.9v10.6"/><circle cx="6.6" cy="17.8" r="2.6"/><circle cx="16" cy="15" r="2.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.4h8.2"/><path d="M17 7.4h3"/><circle cx="14.6" cy="7.4" r="2.4"/><path d="M4 16.6h2.4"/><path d="M11.2 16.6H20"/><circle cx="8.8" cy="16.6" r="2.4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4.6H6.4A1.8 1.8 0 0 0 4.6 6.4v11.2a1.8 1.8 0 0 0 1.8 1.8H10"/><path d="M15.2 8l4 4-4 4"/><path d="M19 12H9.4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.6"/><circle cx="9" cy="10" r="1.6"/><path d="m4.6 17.6 4.6-4.4 3 2.8 2.6-2.4 4.6 4.2"/></symbol>
+  <symbol id="i-crescent" viewBox="0 0 24 24"><path d="M19.6 14.6A8.6 8.6 0 1 1 9.4 4.4a7 7 0 0 0 10.2 10.2Z"/><path d="m17.8 3 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+</svg>
+
+<main class="board">
+
+  <!-- ============================== Header ============================== -->
+  <header class="board-head">
+    <p class="eyebrow"><span class="eyebrow__dot"></span> Somnaris · Aplicativo da consultora</p>
+    <h1>Wireframes do app<br><em>do amanhecer à noite.</em></h1>
+    <p class="lede">Estrutura de média fidelidade para o aplicativo da Somnaris, criada a partir da identidade do site — tipografia, cartões suaves e a paleta que vai da manhã à noite — e organizada em torno das ferramentas do seu protótipo: famílias, agenda, registros de sono, planos, mensagens, conteúdos e financeiro.</p>
+    <ul class="meta-chips">
+      <li><b>16</b> telas</li>
+      <li><b>390 × 844</b> · iPhone base</li>
+      <li><b>5 abas</b> + menu “Mais”</li>
+      <li>Fraunces + Manrope</li>
+      <li>Dados fictícios, como no protótipo</li>
+    </ul>
+  </header>
+
+  <!-- ============================== System ============================== -->
+  <section class="system" aria-label="Sistema visual e navegação">
+
+    <div class="panel">
+      <h3>Pegada visual · herdada do site</h3>
+      <div class="swatches" role="list" aria-label="Paleta dia para noite">
+        <div class="sw" role="listitem"><i style="background:#FBF3E7"></i><b>Manhã</b><span>06:45 · #FBF3E7</span></div>
+        <div class="sw" role="listitem"><i style="background:#EEF5F3"></i><b>Luz do dia</b><span>10:45 · #EEF5F3</span></div>
+        <div class="sw" role="listitem"><i style="background:#F0F1E4"></i><b>Tarde</b><span>14:45 · #F0F1E4</span></div>
+        <div class="sw" role="listitem"><i style="background:#F3D4C1"></i><b>Pôr do sol</b><span>18:15 · #F3D4C1</span></div>
+        <div class="sw" role="listitem"><i style="background:#45406A"></i><b>Crepúsculo</b><span>19:45 · #45406A</span></div>
+        <div class="sw" role="listitem"><i style="background:#10152F"></i><b>Noite</b><span>22:30 · #10152F</span></div>
+      </div>
+      <p class="m" style="margin-top:11px">No app, o tema pode acompanhar o horário de quem usa: dias claros e quentes, noites profundas — o mesmo ciclo do site. Os wireframes usam papel, tinta e um acento terracota.</p>
+      <div class="type">
+        <div class="type__a"><span class="type__big" style="font-family:var(--font-display)">Aa</span><b>Fraunces</b><span>títulos, números e ênfase</span></div>
+        <div class="type__a"><span class="type__big" style="font-family:var(--font-ui)">Aa</span><b>Manrope</b><span>interface e textos</span></div>
+        <div class="type__a"><span class="type__big" style="font-family:var(--font-display);font-style:italic">a</span><b>Forma</b><span>raio 14–24 · pílulas · sombra suave</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Navegação em 5 abas + “Mais”</h3>
+      <div class="navmap">
+        <div class="navmap__col">
+          <span class="flabel">Barra inferior · sempre visível</span>
+          <ul class="navmap__tabs">
+            <li><svg class="ic"><use href="#i-home"/></svg>Início<em>painel do dia</em></li>
+            <li><svg class="ic"><use href="#i-family"/></svg>Famílias<em>lista · detalhe · nova</em></li>
+            <li><svg class="ic"><use href="#i-calendar"/></svg>Agenda<em>semana · novo compromisso</em></li>
+            <li><svg class="ic"><use href="#i-chat"/></svg>Mensagens<i>6</i><em>lista · conversa</em></li>
+            <li><svg class="ic"><use href="#i-grid"/></svg>Mais<em>módulos + conta</em></li>
+          </ul>
+        </div>
+        <div class="navmap__col">
+          <span class="flabel">Dentro de “Mais”</span>
+          <ul class="navmap__more">
+            <li><svg class="ic"><use href="#i-moon"/></svg>Registros de Sono</li>
+            <li><svg class="ic"><use href="#i-clipboard"/></svg>Planos &amp; rotina</li>
+            <li><svg class="ic"><use href="#i-book"/></svg>Conteúdos &amp; artigos</li>
+            <li><svg class="ic"><use href="#i-wallet"/></svg>Financeiro</li>
+          </ul>
+          <p>O protótipo tinha 8 abas na barra inferior; aqui são 5, com toque confortável em telas de 390 px. Os módulos de consulta e cadastro ficam em “Mais”.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel--wide">
+      <h3>Notação do wireframe</h3>
+      <div class="legend">
+        <div class="leg"><span class="leg__s" style="font-size:12px;font-weight:800">Texto real</span>Títulos, rótulos e números</div>
+        <div class="leg"><span class="leg__s leg__s--sk"><i style="width:86%"></i><i style="width:64%"></i></span>Linhas cinza = texto corrido</div>
+        <div class="leg"><span class="leg__s leg__s--img"><svg class="ic"><use href="#i-image"/></svg></span>Imagem ou capa</div>
+        <div class="leg"><span class="leg__s"><span class="btn">Ação</span></span>Preenchido escuro = ação primária</div>
+        <div class="leg"><span class="leg__s leg__s--ghost"><i></i></span>Contorno = ação secundária</div>
+        <div class="leg"><span class="leg__s leg__s--act">Ativo</span>Terracota = estado ativo / destaque</div>
+        <div class="leg"><span class="leg__s leg__s--dash">Bottom sheet</span>Cadastro rápido sobre a tela</div>
+        <div class="leg"><span class="leg__s leg__s--ink"><i></i></span>Cartões e pílulas com raio generoso</div>
+      </div>
+    </div>
+
+    <div class="panel panel--wide">
+      <h3>Decisões-chave</h3>
+      <ul class="decisions">
+        <li><b>5 abas em vez de 8.</b> Início, Famílias, Agenda, Mensagens e Mais — os módulos de consulta (Registros, Planos, Conteúdos, Financeiro) ficam no menu “Mais”.</li>
+        <li><b>Bottom sheets para cadastros.</b> Nova família, novo compromisso e registrar pagamento abrem sobre a tela atual, sem perder o contexto.</li>
+        <li><b>Ação principal contextual.</b> “Registrar sono” no painel, “＋” nas listas, “Enviar…” ao final de planos e artigos.</li>
+        <li><b>Hierarquia por toque.</b> Cartões e linhas inteiras são tocáveis, com seta discreta indicando que abrem um detalhe.</li>
+        <li><b>Feedback imediato.</b> Toda ação confirma com um toast curto; estados vazios acolhedores, no tom do site.</li>
+        <li><b>Dia → noite.</b> A paleta e o relógio do sistema podem seguir o horário real, retomando o ciclo do dia do site.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== 01 Manhã ============================== -->
+  <section class="board-section" id="manha">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-sunrise"/></svg><span>Manhã</span><i></i><span>01</span></span>
+      <h2>O painel que abre o dia</h2>
+      <p>Visão geral das famílias e a porta de entrada para os módulos de consulta.</p>
+    </header>
+    <div class="frames">
+
+      <!-- 01 Início -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">01</span><h3>Início · Painel do dia</h3><span class="tag">Aba 1</span></div>
+        <div class="phone" role="img" aria-label="Tela 01 — Início: saudação, quatro indicadores, gráfico de eficiência dos últimos sete dias, famílias que precisam de atenção e agenda de hoje.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>07:30</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar appbar--brand">
+              <svg class="ic ic--fill brand-ic"><use href="#i-logo"/></svg><span class="brand-t">Somnaris</span>
+              <span class="spacer"></span>
+              <span class="icon-btn"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></span>
+            </header>
+            <div class="screen-body" style="gap:7px">
+              <div>
+                <h4 class="h-greet">Boa noite, Carla</h4>
+                <p class="sub">Terça, 29 de dezembro · como estão suas famílias hoje</p>
+              </div>
+              <div class="row2">
+                <button class="btn btn--sm"><svg class="ic"><use href="#i-plus"/></svg>Registrar sono</button>
+                <button class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-check"/></svg>Tarefas · 4</button>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-family"/></svg>Famílias ativas</div><div class="v">24</div><div class="n"><b>+3</b> neste mês</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-calendar"/></svg>Atendimentos hoje</div><div class="v">4</div><div class="n">próximo às 09:00</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-chat"/></svg>Não lidas</div><div class="v">6</div><div class="n">de 3 famílias</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-wallet"/></svg>Receita · dez.</div><div class="v">R$ 6.280</div><div class="n"><b>+15%</b> vs. novembro</div></div>
+              </div>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-chart"/></svg>Eficiência do sono · 7 dias<span class="spacer"></span><em>78% média</em></div>
+                <svg class="chart" viewBox="0 0 270 84" role="presentation">
+                  <line x1="4" y1="70" x2="266" y2="70" stroke="#E6DFD2" stroke-width="1"/>
+                  <line x1="4" y1="44" x2="266" y2="44" stroke="#E6DFD2" stroke-width="1" stroke-dasharray="2 4"/>
+                  <line x1="4" y1="18" x2="266" y2="18" stroke="#E6DFD2" stroke-width="1" stroke-dasharray="2 4"/>
+                  <polyline points="8,49.2 49,44 90,45.7 131,37.1 172,31.9 213,33.6 254,24.9" fill="none" stroke="#C4683F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="8" cy="49.2" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="49" cy="44" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="90" cy="45.7" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="131" cy="37.1" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="172" cy="31.9" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="213" cy="33.6" r="2.4" fill="#FFFFFF" stroke="#C4683F" stroke-width="1.5"/>
+                  <circle cx="254" cy="24.9" r="3.4" fill="#C4683F"/>
+                  <text x="254" y="15" text-anchor="end" font-size="8.5" style="fill:#2B2620">86%</text>
+                  <text x="8" y="82" text-anchor="middle" font-size="7.5">qua</text>
+                  <text x="49" y="82" text-anchor="middle" font-size="7.5">qui</text>
+                  <text x="90" y="82" text-anchor="middle" font-size="7.5">sex</text>
+                  <text x="131" y="82" text-anchor="middle" font-size="7.5">sáb</text>
+                  <text x="172" y="82" text-anchor="middle" font-size="7.5">dom</text>
+                  <text x="213" y="82" text-anchor="middle" font-size="7.5">seg</text>
+                  <text x="254" y="82" text-anchor="middle" font-size="7.5" style="fill:#9C4B29">hoje</text>
+                </svg>
+                <div class="chart-foot"><span>média <b>78%</b></span><span>melhor dia <b>hoje · 86%</b></span></div>
+              </section>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-alert"/></svg>Precisam da sua atenção</div>
+                <div class="row"><span class="tile tile--accent"><svg class="ic"><use href="#i-alert"/></svg></span><span class="g"><span class="name">Maria Clara · 8 meses</span><span class="meta">Eficiência 68% · 4 despertares</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--accent"><svg class="ic"><use href="#i-alert"/></svg></span><span class="g"><span class="name">Benício · 3 meses</span><span class="meta">Eficiência 61% · 5 despertares</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </section>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-calendar"/></svg>Agenda de hoje<span class="spacer"></span><em>ver semana</em></div>
+                <div class="row"><span class="time">09:00</span><span class="av">JP</span><span class="g"><span class="name">Família Prado · Theo</span><span class="meta">Consulta de acompanhamento · Vídeo</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="time">11:30</span><span class="av">FC</span><span class="g"><span class="name">Família Costa · Alice</span><span class="meta">Revisão do plano · Vídeo</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </section>
+            </div>
+            <nav class="tabbar">
+              <span class="tab tab--on"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Saudação pelo horário e data; <b>“Registrar sono”</b> é a ação mais frequente do dia.</li>
+            <li>Quatro indicadores tocáveis: cada um leva ao módulo correspondente (Famílias, Agenda, Mensagens, Financeiro).</li>
+            <li>Gráfico de linha: toque em um ponto para ver o dia (72% → 86%); média e melhor dia logo abaixo.</li>
+            <li>“Precisam da sua atenção” reúne famílias com eficiência abaixo de 70%; ao rolar aparecem Tarefas do dia e atalhos para Conteúdos e Planos.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 02 Mais -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">02</span><h3>Mais · Menu completo</h3><span class="tag">Aba 5</span></div>
+        <div class="phone" role="img" aria-label="Tela 02 — Mais: perfil da consultora e lista dos módulos Registros de Sono, Planos, Conteúdos e Financeiro, além de notificações, configurações, ajuda e sair.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>07:32</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="title">Mais</span></header>
+            <div class="screen-body">
+              <div class="card" style="display:flex;align-items:center;gap:9px">
+                <span class="av av--accent av--lg">C</span>
+                <span class="g" style="flex:1;min-width:0"><span class="name" style="display:block;font-size:12px;font-weight:800">Carla · Consultora de sono</span><span class="meta" style="display:block;font-size:9.5px;color:var(--muted)">Somnaris · 24 famílias ativas</span></span>
+                <svg class="ic chev" style="width:13px;height:13px;color:var(--muted)"><use href="#i-chev-r"/></svg>
+              </div>
+              <span class="flabel" style="margin:2px 2px -2px">Módulos</span>
+              <div class="card" style="padding:4px 11px">
+                <div class="row"><span class="tile tile--indigo"><svg class="ic"><use href="#i-moon"/></svg></span><span class="g"><span class="name">Registros de Sono</span><span class="meta">Diário de noites e sonecas</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--indigo"><svg class="ic"><use href="#i-clipboard"/></svg></span><span class="g"><span class="name">Planos &amp; rotina</span><span class="meta">Modelos por idade, checklist e rotina</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--indigo"><svg class="ic"><use href="#i-book"/></svg></span><span class="g"><span class="name">Conteúdos</span><span class="meta">Biblioteca para enviar às famílias</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--indigo"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="g"><span class="name">Financeiro</span><span class="meta">Pagamentos e receita</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </div>
+              <span class="flabel" style="margin:2px 2px -2px">Conta</span>
+              <div class="card" style="padding:4px 11px">
+                <div class="row"><span class="tile"><svg class="ic"><use href="#i-bell"/></svg></span><span class="g"><span class="name">Notificações</span></span><i class="badge badge--inline">6</i><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile"><svg class="ic"><use href="#i-sliders"/></svg></span><span class="g"><span class="name">Configurações</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile"><svg class="ic"><use href="#i-info"/></svg></span><span class="g"><span class="name">Ajuda e suporte</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile"><svg class="ic"><use href="#i-logout"/></svg></span><span class="g"><span class="name">Sair</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Concentra os quatro módulos que não cabem na barra inferior, sem esconder nenhuma ferramenta do protótipo.</li>
+            <li><b>Registros de Sono, Planos, Conteúdos e Financeiro</b> abrem como subpáginas, com “‹ Mais” no topo para voltar.</li>
+            <li>“Notificações” repete o atalho do sino do painel e leva às mensagens pendentes.</li>
+            <li>Perfil no topo concentra identidade e total de famílias ativas.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============================== 02 Luz do dia ============================== -->
+  <section class="board-section" id="luz">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-sun"/></svg><span>Luz do dia</span><i></i><span>02</span></span>
+      <h2>Famílias, de perto</h2>
+      <p>Encontrar, cadastrar e acompanhar cada família — do cartão na lista ao detalhe com eficiência, plano e próximos passos.</p>
+    </header>
+    <div class="frames">
+
+      <!-- 03 Famílias -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">03</span><h3>Famílias · Lista</h3><span class="tag">Aba 2</span></div>
+        <div class="phone" role="img" aria-label="Tela 03 — Famílias: busca, filtros por status e cartões de família com plano, eficiência, despertares, progresso e último contato.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>10:45</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="title">Famílias</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+            <div class="screen-body">
+              <div class="field"><svg class="ic"><use href="#i-search"/></svg><span class="ph">Buscar por família ou bebê…</span></div>
+              <div class="chips">
+                <span class="chip chip--active">Todas</span>
+                <span class="chip chip--filter">Atenção</span>
+                <span class="chip chip--filter">Em acompanhamento</span>
+                <span class="chip chip--filter">Concluídas</span>
+              </div>
+              <div class="card">
+                <div class="row" style="border-bottom:0;padding:0">
+                  <span class="av">ML</span>
+                  <span class="g"><span class="name" style="font-size:11.5px">Família Lima</span><span class="meta">Maria Clara · 8 meses</span></span>
+                </div>
+                <div class="chips" style="margin-top:7px"><span class="chip chip--accent">Precisa de atenção</span><span class="chip chip--ghost">Plano Completo</span></div>
+                <div class="t" style="margin-top:7px"><b>68%</b> eficiência · <b>4</b> despertares · <b>42%</b> do plano</div>
+                <div class="progress"><i style="width:42%"></i></div>
+                <div class="m" style="margin-top:6px">Último contato: ontem, 21h40</div>
+              </div>
+              <div class="card">
+                <div class="row" style="border-bottom:0;padding:0">
+                  <span class="av">JP</span>
+                  <span class="g"><span class="name" style="font-size:11.5px">Família Prado</span><span class="meta">Theo · 5 meses</span></span>
+                </div>
+                <div class="chips" style="margin-top:7px"><span class="chip chip--indigo">Em acompanhamento</span><span class="chip chip--ghost">Plano Essencial</span></div>
+                <div class="t" style="margin-top:7px"><b>84%</b> eficiência · <b>2</b> despertares · <b>71%</b> do plano</div>
+                <div class="progress"><i style="width:71%"></i></div>
+                <div class="m" style="margin-top:6px">Último contato: hoje, 08h15</div>
+              </div>
+              <div class="card">
+                <div class="row" style="border-bottom:0;padding:0">
+                  <span class="av">FC</span>
+                  <span class="g"><span class="name" style="font-size:11.5px">Família Costa</span><span class="meta">Alice · 1 ano e 2 meses</span></span>
+                </div>
+                <div class="chips" style="margin-top:7px"><span class="chip chip--indigo">Em acompanhamento</span><span class="chip chip--ghost">Plano Completo</span></div>
+                <div class="t" style="margin-top:7px"><b>88%</b> eficiência · <b>1</b> despertar · <b>83%</b> do plano</div>
+                <div class="progress"><i style="width:83%"></i></div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Busca em tempo real por nome da família ou do bebê; filtros em pílulas por status.</li>
+            <li>Cada cartão resume <b>status, plano, eficiência, despertares, progresso e último contato</b> — o suficiente para priorizar o dia.</li>
+            <li>Toque no cartão abre o detalhe da família; o “＋” no topo abre o sheet <b>Nova família</b> (tela 04).</li>
+            <li>Filtro vazio mostra um estado acolhedor com sugestão de ajustar a busca.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 04 Nova família -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">04</span><h3>Nova família</h3><span class="tag">Bottom sheet</span></div>
+        <div class="phone" role="img" aria-label="Tela 04 — Nova família: bottom sheet sobre a lista de famílias com campos de responsável, nome do bebê, idade e plano.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="ghost">
+              <div class="sb"><span>10:47</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+              <header class="appbar"><span class="title">Famílias</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+              <div class="ghost__body">
+                <div class="field"><svg class="ic"><use href="#i-search"/></svg><span class="ph">Buscar por família ou bebê…</span></div>
+                <div class="chips chips--scroll"><span class="chip chip--active">Todas</span><span class="chip chip--filter">Atenção</span><span class="chip chip--filter">Em acompanhamento</span></div>
+                <div class="card" style="height:92px"></div>
+                <div class="card" style="height:92px"></div>
+                <div class="card" style="height:92px"></div>
+              </div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="sheet__head"><h4>Nova família</h4><span class="icon-btn"><svg class="ic"><use href="#i-close"/></svg></span></div>
+              <p class="m" style="margin-top:-3px">Cadastro rápido — a família entra no topo da lista.</p>
+              <div><span class="flabel">Nome da responsável</span><div class="field"><span class="ph">Ex.: Ana Beatriz Souza</span></div></div>
+              <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:7px">
+                <div><span class="flabel">Nome do bebê</span><div class="field"><span class="ph">Ex.: Sofia</span></div></div>
+                <div><span class="flabel">Idade</span><div class="field"><span class="ph">Ex.: 7 meses</span></div></div>
+              </div>
+              <div><span class="flabel">Plano</span><div class="field"><span>Plano Completo</span><span class="spacer"></span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev-r"/></svg></div></div>
+              <button class="btn btn--block"><svg class="ic"><use href="#i-check"/></svg>Cadastrar família</button>
+              <div class="home-ind"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Abre como <b>bottom sheet</b> sobre a lista: o contexto permanece visível e o teclado sobe sem empurrar a tela.</li>
+            <li>Campos enxutos: responsável, bebê, idade e plano — o restante (meta, rotina) é preenchido depois no plano de sono.</li>
+            <li>Ao salvar: fecha o sheet, insere a família no topo da lista e confirma com um toast.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 05 Família detalhe -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">05</span><h3>Família · Detalhe</h3><span class="tag">Subpágina</span></div>
+        <div class="phone" role="img" aria-label="Tela 05 — Detalhe da família Lima: cabeçalho com status e meta, ações de mensagem, registrar sono e ver plano, quatro indicadores, gráfico de barras dos últimos sete dias e resumo da consultoria.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>10:47</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Famílias</span></header>
+            <div class="screen-body">
+              <section class="card">
+                <div style="display:flex;align-items:center;gap:9px">
+                  <span class="av av--lg">ML</span>
+                  <div style="min-width:0">
+                    <h4 style="font-family:var(--font-display);font-weight:560;font-size:17px;line-height:1.1;letter-spacing:-.01em">Família Lima</h4>
+                    <p class="sub">Mariana Lima · Maria Clara, 8 meses</p>
+                  </div>
+                </div>
+                <div class="chips" style="margin-top:8px">
+                  <span class="chip chip--accent">Precisa de atenção</span>
+                  <span class="chip chip--ghost">Plano Completo</span>
+                  <span class="chip chip--indigo">Meta: dormir no berço sem colo</span>
+                </div>
+                <div class="row2 row2--tight" style="margin-top:9px">
+                  <button class="btn btn--sm"><svg class="ic"><use href="#i-chat"/></svg>Mensagem</button>
+                  <button class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-moon"/></svg>Registrar</button>
+                  <button class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-clipboard"/></svg>Plano</button>
+                </div>
+              </section>
+              <div class="kpis">
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-chart"/></svg>Eficiência</div><div class="v">68%</div><div class="n">em evolução</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-moon"/></svg>Despertares</div><div class="v">4</div><div class="n">média por noite</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-clipboard"/></svg>Plano</div><div class="v">42%</div><div class="n">da meta combinada</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-calendar"/></svg>Próximo contato</div><div class="v">Amanhã</div><div class="n">10h · vídeo</div></div>
+              </div>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-chart"/></svg>Eficiência · últimos 7 dias<span class="spacer"></span><em>68% hoje</em></div>
+                <div class="bars">
+                  <div class="bar"><b>62</b><i style="height:42%"></i><span>qua</span></div>
+                  <div class="bar"><b>65</b><i style="height:60%"></i><span>qui</span></div>
+                  <div class="bar"><b>60</b><i style="height:30%"></i><span>sex</span></div>
+                  <div class="bar"><b>66</b><i style="height:66%"></i><span>sáb</span></div>
+                  <div class="bar"><b>64</b><i style="height:54%"></i><span>dom</span></div>
+                  <div class="bar"><b>67</b><i style="height:72%"></i><span>seg</span></div>
+                  <div class="bar bar--hi"><b>68</b><i style="height:78%"></i><span>hoje</span></div>
+                </div>
+              </section>
+              <section class="card" style="padding:4px 11px">
+                <div class="card__t" style="padding:7px 0 2px"><svg class="ic"><use href="#i-heart"/></svg>Resumo da consultoria</div>
+                <div class="row"><span class="tile tile--accent tile--sm"><svg class="ic"><use href="#i-clipboard"/></svg></span><span class="g"><span class="name">Checklist do plano</span><span class="meta">3 de 6 itens concluídos</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--indigo tile--sm"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="g"><span class="name">Próxima consulta</span><span class="meta">Amanhã, 10h · vídeo · 30 min</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--sm"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="g"><span class="name">Pagamento</span><span class="meta">Plano Completo · em dia</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="tile tile--sm"><svg class="ic"><use href="#i-book"/></svg></span><span class="g"><span class="name">Relatório da família</span><span class="meta">Resumo da semana em PDF</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </section>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Cabeçalho com identidade, status, plano e meta; três ações curtas: <b>Mensagem</b>, <b>Registrar</b> e <b>Plano</b>.</li>
+            <li>Quatro indicadores: eficiência, despertares, progresso do plano e próximo contato.</li>
+            <li>Gráfico de barras dos últimos 7 dias, com o dia atual em destaque.</li>
+            <li>“Resumo da consultoria” reúne checklist, próxima consulta, pagamento e o relatório em PDF da família.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============================== 03 Tarde ============================== -->
+  <section class="board-section" id="tarde">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-sunset"/></svg><span>Tarde</span><i></i><span>03</span></span>
+      <h2>Agenda da semana</h2>
+      <p>Compromissos por dia, confirmação por mensagem e o agendamento rápido em bottom sheet.</p>
+    </header>
+    <div class="frames">
+
+      <!-- 06 Agenda -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">06</span><h3>Agenda · Semana</h3><span class="tag">Aba 3</span></div>
+        <div class="phone" role="img" aria-label="Tela 06 — Agenda: faixa da semana com dias 28 a 3, lista dos quatro compromissos de terça-feira e atalhos para confirmar por mensagem e famílias sem retorno.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>14:30</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="title">Agenda</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+            <div class="screen-body">
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Seg</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">28</b><span style="display:block;font-size:7px;letter-spacing:1px;color:var(--accent)">●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;background:var(--ink);color:#FBF7F0"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7">Ter</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">29</b><span style="display:block;font-size:7px;letter-spacing:1px">●●●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Qua</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">30</b><span style="display:block;font-size:7px;letter-spacing:1px;color:var(--accent)">●●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Qui</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">31</b><span style="display:block;font-size:7px;letter-spacing:1px;color:var(--accent)">●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Sex</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">1</b><span style="display:block;font-size:7px;letter-spacing:1px;color:transparent">●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Sáb</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">2</b><span style="display:block;font-size:7px;letter-spacing:1px;color:var(--accent)">●</span></div>
+                <div style="text-align:center;padding:6px 0 5px;border-radius:11px;border:1px solid var(--line-2);background:var(--card)"><span style="display:block;font-size:7.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Dom</span><b style="display:block;font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15;margin-top:1px">3</b><span style="display:block;font-size:7px;letter-spacing:1px;color:transparent">●</span></div>
+              </div>
+              <section class="card" style="padding:9px 11px 4px">
+                <div class="card__t">Terça, 29 de dezembro<span class="spacer"></span><em>4 compromissos</em></div>
+                <div class="row"><span class="time">09:00</span><span class="av">JP</span><span class="g"><span class="name">Família Prado · Theo</span><span class="meta">Consulta de acompanhamento · Vídeo · 45 min</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="time">11:30</span><span class="av">FC</span><span class="g"><span class="name">Família Costa · Alice</span><span class="meta">Revisão do plano · Vídeo · 30 min</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="time">15:00</span><span class="av">ML</span><span class="g"><span class="name">Família Lima · Maria Clara</span><span class="meta">Chamada de urgência · Telefone · 20 min</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+                <div class="row"><span class="time">17:30</span><span class="av">RA</span><span class="g"><span class="name">Família Alves · Miguel</span><span class="meta">Consulta de acompanhamento · Vídeo · 45 min</span></span><svg class="ic chev"><use href="#i-chev-r"/></svg></div>
+              </section>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+                <div class="card" style="padding:9px 10px"><span class="tile tile--accent tile--sm"><svg class="ic"><use href="#i-chat"/></svg></span><div class="t" style="font-weight:800;margin-top:6px;line-height:1.25">Confirmar por mensagem</div><div class="m" style="margin-top:2px">Lembrete gentil para as famílias de amanhã</div></div>
+                <div class="card" style="padding:9px 10px"><span class="tile tile--indigo tile--sm"><svg class="ic"><use href="#i-family"/></svg></span><div class="t" style="font-weight:800;margin-top:6px;line-height:1.25">Sem retorno</div><div class="m" style="margin-top:2px">2 famílias há mais de 5 dias sem consulta</div></div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Faixa da semana com pontos nos dias que têm compromissos; o dia selecionado fica preenchido.</li>
+            <li>Lista do dia em ordem de horário; toque em um compromisso para abrir a família.</li>
+            <li>Dois cartões-atalho: confirmar compromissos por mensagem e revisar famílias sem retorno.</li>
+            <li>O “＋” abre o sheet <b>Novo compromisso</b> (tela 07), já posicionado no dia selecionado.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 07 Novo compromisso -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">07</span><h3>Novo compromisso</h3><span class="tag">Bottom sheet</span></div>
+        <div class="phone" role="img" aria-label="Tela 07 — Novo compromisso: bottom sheet sobre a agenda com família, horário, tipo e formato do atendimento.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="ghost">
+              <div class="sb"><span>14:32</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+              <header class="appbar"><span class="title">Agenda</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+              <div class="ghost__body">
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+                  <div class="card" style="height:46px;padding:0"></div><div class="card" style="height:46px;padding:0;background:var(--fill-2)"></div><div class="card" style="height:46px;padding:0"></div><div class="card" style="height:46px;padding:0"></div><div class="card" style="height:46px;padding:0"></div><div class="card" style="height:46px;padding:0"></div><div class="card" style="height:46px;padding:0"></div>
+                </div>
+                <div class="card" style="height:132px"></div>
+                <div class="card" style="height:60px"></div>
+              </div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="sheet__head"><h4>Novo compromisso</h4><span class="icon-btn"><svg class="ic"><use href="#i-close"/></svg></span></div>
+              <p class="m" style="margin-top:-3px">Terça, 29 de dezembro</p>
+              <div><span class="flabel">Família</span><div class="field"><span>Maria Clara · Família Lima</span><span class="spacer"></span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev-r"/></svg></div></div>
+              <div><span class="flabel">Horário</span><div class="field"><span>14:00</span><span class="spacer"></span><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg></div></div>
+              <div><span class="flabel">Tipo</span><div class="field"><span>Consulta de acompanhamento</span><span class="spacer"></span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev-r"/></svg></div></div>
+              <div><span class="flabel">Formato</span>
+                <div class="seg seg--3">
+                  <span class="on">Vídeo</span>
+                  <span>Telefone</span>
+                  <span>Presencial</span>
+                </div>
+              </div>
+              <button class="btn btn--block"><svg class="ic"><use href="#i-check"/></svg>Agendar</button>
+              <div class="home-ind"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Sheet curto com os mesmos campos do protótipo: família, horário, tipo e formato em segmentos.</li>
+            <li>Ao confirmar, o compromisso entra na lista do dia já ordenado por horário, com toast de confirmação.</li>
+            <li>Duração pode ser derivada do tipo (ex.: primeira consulta 1 h, check-in 15 min) para reduzir campos.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============================== 04 Pôr do sol ============================== -->
+  <section class="board-section" id="por-do-sol">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-sunset"/></svg><span>Pôr do sol</span><i></i><span>04</span></span>
+      <h2>Cuidado diário: sono, planos e rotina</h2>
+      <p>O diário de noites e sonecas, os modelos de plano por idade e o construtor de rotina — o coração do acompanhamento.</p>
+    </header>
+    <div class="frames">
+
+      <!-- 08 Registros de Sono -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">08</span><h3>Registros de Sono</h3><span class="tag">Mais › Diário</span></div>
+        <div class="phone" role="img" aria-label="Tela 08 — Registros de Sono: três indicadores, formulário de registro de noite ou soneca com horários, despertares e humor, e registros recentes.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>18:15</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Mais</span><span class="title" style="margin-left:2px">Registros de Sono</span></header>
+            <div class="screen-body">
+              <div class="kpis kpis--3">
+                <div class="kpi" style="padding:7px 8px"><div class="k"><svg class="ic"><use href="#i-chart"/></svg>Eficiência</div><div class="v" style="font-size:16px">76%</div><div class="n">média</div></div>
+                <div class="kpi" style="padding:7px 8px"><div class="k"><svg class="ic"><use href="#i-moon"/></svg>Despertares</div><div class="v" style="font-size:16px">2,2</div><div class="n">por noite</div></div>
+                <div class="kpi" style="padding:7px 8px"><div class="k"><svg class="ic"><use href="#i-heart"/></svg>Tranquilas</div><div class="v" style="font-size:16px">2/5</div><div class="n">registros</div></div>
+              </div>
+              <section class="card" style="display:flex;flex-direction:column;gap:7px">
+                <div class="card__t"><svg class="ic"><use href="#i-moon"/></svg>Registrar noite / soneca</div>
+                <div><span class="flabel">Família</span><div class="field"><span>Maria Clara · Família Lima</span><span class="spacer"></span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev-r"/></svg></div></div>
+                <div><span class="flabel">Tipo de sono</span>
+                  <div class="seg"><span class="on"><svg class="ic"><use href="#i-moon"/></svg>Noite</span><span><svg class="ic"><use href="#i-sun"/></svg>Soneca</span></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+                  <div><span class="flabel">Adormeceu às</span><div class="field"><span>19:15</span></div></div>
+                  <div><span class="flabel">Acordou às</span><div class="field"><span>06:30</span></div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="flex:1"><span class="flabel" style="margin-bottom:0">Despertares</span><span class="m" style="display:block">durante o sono</span></span>
+                  <span class="stepper"><span>−</span><b>2</b><span>+</span></span>
+                </div>
+                <div><span class="flabel">Como foi o sono?</span>
+                  <div class="chips"><span class="chip chip--accent" style="padding:5px 10px;font-size:9.5px">Tranquila</span><span class="chip chip--filter" style="padding:5px 10px;font-size:9.5px">Sonolenta</span><span class="chip chip--filter" style="padding:5px 10px;font-size:9.5px">Agitada</span></div>
+                </div>
+                <div><span class="flabel">Observações (opcional)</span><div class="field field--area">Ex.: acordou pedindo colo às 2h, voltou a dormir em 10 min…</div></div>
+                <button class="btn btn--block"><svg class="ic"><use href="#i-check"/></svg>Salvar registro</button>
+              </section>
+              <section class="card" style="padding:8px 11px 3px">
+                <div class="card__t"><svg class="ic"><use href="#i-clock"/></svg>Registros recentes</div>
+                <div class="row"><span class="av">FC</span><span class="g"><span class="name">Alice · Noite</span><span class="meta">Ontem 19h10 → 06h40 · 1 despertar</span></span><span class="r"><b>11h30</b><span>91% eficiência</span></span></div>
+                <div class="row"><span class="av">JP</span><span class="g"><span class="name">Theo · Soneca</span><span class="meta">Hoje 12h20 → 13h45 · 0 despertares</span></span><span class="r"><b>1h25</b><span>88% eficiência</span></span></div>
+              </section>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>No celular, o formulário vem primeiro e os registros recentes logo abaixo — o inverso da versão desktop do protótipo.</li>
+            <li>Segmento Noite/Soneca ajusta os horários sugeridos; stepper define os despertares; pílulas rápidas para o humor.</li>
+            <li>Ao salvar, o registro entra no topo da lista e um toast informa a eficiência calculada.</li>
+            <li>Os três indicadores (eficiência média, despertares e noites tranquilas) resumem os registros recentes.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 09 Planos -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">09</span><h3>Planos de Sono</h3><span class="tag">Mais › Planos</span></div>
+        <div class="phone" role="img" aria-label="Tela 09 — Planos de Sono: cartões de planos por faixa etária em rolagem horizontal, checklist do plano com barra de progresso e botão de enviar para a família.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>18:20</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Mais</span><span class="title" style="margin-left:2px">Planos de Sono</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+            <div class="screen-body">
+              <div class="plans">
+                <div class="plan">
+                  <span class="tile tile--sm"><svg class="ic"><use href="#i-moon"/></svg></span>
+                  <div class="age">4 a 6 meses</div>
+                  <span class="nm">Plano Essencial</span>
+                  <span class="ds">Rotina previsível, sonecas no berço e primeiros passos de autonomia.</span>
+                </div>
+                <div class="plan plan--sel">
+                  <span class="tile tile--sm tile--accent"><svg class="ic"><use href="#i-heart"/></svg></span>
+                  <div class="age">7 a 12 meses</div>
+                  <span class="nm">Plano Completo</span>
+                  <span class="ds">Acompanhamento próximo, ajustes semanais e noites mais longas.</span>
+                  <span class="sel">● Selecionado</span>
+                </div>
+                <div class="plan">
+                  <span class="tile tile--sm"><svg class="ic"><use href="#i-sun"/></svg></span>
+                  <div class="age">1 a 3 anos</div>
+                  <span class="nm">Exploradores</span>
+                  <span class="ds">Transição de sonecas, cama própria e limites com acolhimento.</span>
+                </div>
+              </div>
+              <div class="pager"><i></i><i class="on"></i><i></i><i></i></div>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-clipboard"/></svg>Checklist do plano — Maria Clara</div>
+                <div class="progress-row"><div class="progress"><i style="width:50%"></i></div><b>50%</b></div>
+                <div style="margin-top:6px">
+                  <div class="check check--done"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Escurecer o quarto e ligar o ruído branco</span></div>
+                  <div class="check check--done"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Banho morno às 18h40</span></div>
+                  <div class="check check--done"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Última mamada fora do quarto</span></div>
+                  <div class="check"><span class="box"></span><span>Colocar no berço sonolenta, mas acordada</span></div>
+                  <div class="check"><span class="box"></span><span>Aguardar 5 minutos antes de intervir no despertar</span></div>
+                  <div class="check"><span class="box"></span><span>Registrar a noite no diário até às 9h</span></div>
+                </div>
+              </section>
+              <button class="btn btn--ghost btn--block"><svg class="ic"><use href="#i-send"/></svg>Enviar plano para a família</button>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Quatro modelos por faixa etária (0–3 meses, 4–6, 7–12, 1–3 anos) em rolagem horizontal com indicador de página; o selecionado ganha contorno terracota.</li>
+            <li>Checklist do plano com barra de progresso viva: cada item marcado atualiza a porcentagem e comemora com toast.</li>
+            <li>“Enviar plano para a família” leva à conversa com a mensagem pronta; “＋” cria um plano a partir do modelo selecionado.</li>
+            <li>A rotina sugerida do plano fica na tela seguinte (10), acessível por um cartão logo abaixo.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 10 Rotina sugerida -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">10</span><h3>Rotina sugerida</h3><span class="tag">Mais › Planos</span></div>
+        <div class="phone" role="img" aria-label="Tela 10 — Rotina sugerida para 8 meses: linha do tempo com horários de acordar, sonecas, jantar, banho e dormir, além de adicionar bloco e enviar rotina.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>18:22</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Planos</span><span class="title" style="margin-left:2px">Rotina sugerida</span></header>
+            <div class="screen-body">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="av">ML</span>
+                <div><div class="t" style="font-weight:800;font-size:11.5px">Maria Clara · 8 meses</div><div class="m">Plano Completo · rotina personalizada</div></div>
+                <span class="spacer" style="flex:1"></span>
+                <span class="chip chip--ghost">Editar horários</span>
+              </div>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-clock"/></svg>Um dia com ritmo</div>
+                <div class="tl">
+                  <div class="tl__i"><span class="tl__t">06:30</span><span class="tl__d"></span><span><span class="tl__n">Acordar e luz natural</span><span class="tl__m">Abrir as cortinas, café da manhã</span></span></div>
+                  <div class="tl__i"><span class="tl__t">09:00</span><span class="tl__d"></span><span><span class="tl__n">Soneca da manhã</span><span class="tl__m">Cerca de 1h · quarto escuro</span></span></div>
+                  <div class="tl__i"><span class="tl__t">13:00</span><span class="tl__d"></span><span><span class="tl__n">Soneca da tarde</span><span class="tl__m">Cerca de 1h30</span></span></div>
+                  <div class="tl__i"><span class="tl__t">17:30</span><span class="tl__d"></span><span><span class="tl__n">Jantar em família</span><span class="tl__m">Sem telas à mesa</span></span></div>
+                  <div class="tl__i"><span class="tl__t">18:40</span><span class="tl__d"></span><span><span class="tl__n">Banho e ritual noturno</span><span class="tl__m">História, canção e abraço</span></span></div>
+                  <div class="tl__i"><span class="tl__t">19:15</span><span class="tl__d"></span><span><span class="tl__n">Dormir no berço</span><span class="tl__m">Sonolenta, mas acordada</span></span></div>
+                </div>
+              </section>
+              <div class="card card--flat" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;color:var(--ink-2);font-size:10.5px;font-weight:800"><svg class="ic" style="width:13px;height:13px"><use href="#i-plus"/></svg>Adicionar bloco à rotina</div>
+              <div class="row2">
+                <button class="btn btn--ghost btn--sm"><svg class="ic"><use href="#i-book"/></svg>Conteúdos de rotina</button>
+                <button class="btn btn--sm"><svg class="ic"><use href="#i-send"/></svg>Enviar rotina</button>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Construtor de rotina em forma de linha do tempo vertical: horário, bloco e uma dica curta em cada parada.</li>
+            <li>“Adicionar bloco” e “Editar horários” transformam o construtor em uma ferramenta viva, não só uma lista.</li>
+            <li>“Enviar rotina” e “Conteúdos de rotina” conectam o plano ao chat e à biblioteca de conteúdos.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============================== 05 Início da noite ============================== -->
+  <section class="board-section" id="noite">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-moon"/></svg><span>Início da noite</span><i></i><span>05</span></span>
+      <h2>Conversas e conteúdos</h2>
+      <p>O chat com as famílias e a biblioteca de artigos prontos para enviar — o apoio entre uma consulta e outra.</p>
+    </header>
+    <div class="frames frames--2x2">
+
+      <!-- 11 Mensagens -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">11</span><h3>Mensagens · Conversas</h3><span class="tag">Aba 4</span></div>
+        <div class="phone" role="img" aria-label="Tela 11 — Mensagens: lista de conversas com as famílias, prévia da última mensagem, horário e contadores de não lidas.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>21:15</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="title">Mensagens</span><span class="spacer"></span><span class="chip chip--accent">6 não lidas</span></header>
+            <div class="screen-body" style="gap:0">
+              <section class="card" style="padding:2px 11px">
+                <div class="row" style="padding:9px 0"><span class="av">ML</span><span class="g"><span class="name">Mariana Lima</span><span class="meta meta--one">Boa noite! A Maria Clara acordou 4 vezes…</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--accent-ink)">21h40</b><span><i class="badge badge--inline">3</i></span></span></div>
+                <div class="row" style="padding:9px 0"><span class="av">JP</span><span class="g"><span class="name">Juliana Prado</span><span class="meta meta--one">Ele dormiu 1h20 direto no berço, nem acreditei!</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--accent-ink)">08h15</b><span><i class="badge badge--inline">1</i></span></span></div>
+                <div class="row" style="padding:9px 0"><span class="av">FC</span><span class="g"><span class="name">Fernanda Costa</span><span class="meta meta--one">Alice dormiu a noite toda, só acordou às 6h40!</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--muted)">07h52</b><span></span></span></div>
+                <div class="row" style="padding:9px 0"><span class="av">CR</span><span class="g"><span class="name">Camila Rocha</span><span class="meta meta--one">O Benício está lutando contra o sono…</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--accent-ink)">23h05</b><span><i class="badge badge--inline">2</i></span></span></div>
+                <div class="row" style="padding:9px 0"><span class="av">RA</span><span class="g"><span class="name">Renata Alves</span><span class="meta meta--one">Você: recebi o registro da soneca. Está evoluindo bem!</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--muted)">07h10</b><span></span></span></div>
+                <div class="row" style="padding:9px 0"><span class="av">PM</span><span class="g"><span class="name">Patrícia Mendes</span><span class="meta meta--one">Você: que bom saber! Vamos manter a rotina.</span></span><span class="r"><b style="font-family:var(--font-ui);font-size:8.5px;font-weight:700;color:var(--muted)">Seg</b><span></span></span></div>
+              </section>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab tab--on"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Lista de conversas ordenada pela mensagem mais recente; contador de não lidas por família e total no topo.</li>
+            <li>Prévia da última mensagem com “Você:” quando a última foi enviada pela consultora.</li>
+            <li>Toque em uma conversa abre o chat (tela 12) e zera o contador daquela família.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 12 Conversa -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">12</span><h3>Conversa · Chat</h3><span class="tag">Tela cheia</span></div>
+        <div class="phone" role="img" aria-label="Tela 12 — Conversa com Juliana Prado: bolhas de mensagem, respostas rápidas e campo de escrita com botão de enviar.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>21:18</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <div class="chat-head">
+              <svg class="ic" style="width:16px;height:16px;color:var(--accent-ink)"><use href="#i-chev-l"/></svg>
+              <span class="av">JP</span>
+              <span class="g" style="flex:1;min-width:0"><span class="name" style="display:block">Juliana Prado</span><span class="meta" style="display:block">Mãe do Theo · 5 meses</span></span>
+              <span class="chip chip--ghost">Ver família</span>
+            </div>
+            <div class="msgs">
+              <span class="day">Hoje</span>
+              <div class="bubble bubble--me">Bom dia, Juliana! Como foi a soneca da tarde do Theo ontem?<span>08h02</span></div>
+              <div class="bubble bubble--them">Ele dormiu 1h20 direto no berço, nem acreditei!<span>08h15</span></div>
+              <div class="bubble bubble--me">Que notícia linda! Vamos manter a rotina por mais dois dias e observar.<span>08h20</span></div>
+              <div class="bubble bubble--them">Combinado! Te conto amanhã como foi a noite.<span>08h22</span></div>
+            </div>
+            <div class="quick">
+              <span>Como foi a noite por aí?</span>
+              <span>Vamos manter a rotina mais dois dias.</span>
+              <span>Vou ajustar o plano e já te envio.</span>
+            </div>
+            <div class="composer">
+              <div class="field"><span class="ph">Escreva uma mensagem…</span></div>
+              <span class="send"><svg class="ic"><use href="#i-send"/></svg></span>
+            </div>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Cabeçalho com voltar, quem é a família e atalho “Ver família” para o detalhe.</li>
+            <li>Bolhas distintas: família à esquerda (clara), consultora à direita (escura), com horário discreto.</li>
+            <li>Respostas rápidas em pílulas acima do campo de texto — um toque envia; mensagens otimistas aparecem na hora.</li>
+            <li>A conversa ocupa a tela inteira (sem barra de abas), como nos apps de mensagem.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 13 Conteúdos -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">13</span><h3>Conteúdos</h3><span class="tag">Mais › Conteúdos</span></div>
+        <div class="phone" role="img" aria-label="Tela 13 — Conteúdos: categorias em pílulas e grade de cartões de artigos com capa, categoria, título, tempo de leitura.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>21:25</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Mais</span><span class="title" style="margin-left:2px">Conteúdos</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+            <div class="screen-body">
+              <div class="chips">
+                <span class="chip chip--active">Todos</span>
+                <span class="chip chip--filter">Rotina</span>
+                <span class="chip chip--filter">Ambiente</span>
+                <span class="chip chip--filter">Segurança</span>
+                <span class="chip chip--filter">Sonecas</span>
+                <span class="chip chip--filter">Desenvolvimento</span>
+              </div>
+              <div class="content-grid">
+                <div class="ccard">
+                  <div class="img"><svg class="ic"><use href="#i-moon"/></svg></div>
+                  <span class="chip chip--ghost" style="align-self:flex-start">Rotina</span>
+                  <div class="ct">Como montar o ritual noturno perfeito</div>
+                  <div class="cf"><span>6 min</span><b>Ler →</b></div>
+                </div>
+                <div class="ccard">
+                  <div class="img"><svg class="ic"><use href="#i-leaf"/></svg></div>
+                  <span class="chip chip--ghost" style="align-self:flex-start">Ambiente</span>
+                  <div class="ct">Aromaterapia no sono infantil: o que saber</div>
+                  <div class="cf"><span>5 min</span><b>Ler →</b></div>
+                </div>
+                <div class="ccard">
+                  <div class="img"><svg class="ic"><use href="#i-shield"/></svg></div>
+                  <span class="chip chip--ghost" style="align-self:flex-start">Segurança</span>
+                  <div class="ct">Sono seguro: as regras de ouro</div>
+                  <div class="cf"><span>4 min</span><b>Ler →</b></div>
+                </div>
+                <div class="ccard">
+                  <div class="img"><svg class="ic"><use href="#i-sun"/></svg></div>
+                  <span class="chip chip--ghost" style="align-self:flex-start">Sonecas</span>
+                  <div class="ct">Sonecas curtas: por que acontecem?</div>
+                  <div class="cf"><span>7 min</span><b>Ler →</b></div>
+                </div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Categorias em pílulas roláveis: Todos, Rotina, Ambiente, Segurança, Sonecas, Desenvolvimento.</li>
+            <li>Grade de duas colunas com capa ilustrada, categoria, título e tempo de leitura — o cartão inteiro é tocável.</li>
+            <li>“＋” abre o editor de novo conteúdo; categoria vazia mostra estado acolhedor.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 14 Artigo -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">14</span><h3>Artigo · Leitor</h3><span class="tag">Tela cheia</span></div>
+        <div class="phone" role="img" aria-label="Tela 14 — Artigo: leitura em tela cheia de Como montar o ritual noturno perfeito, com dicas na prática e botão para enviar a uma família.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>21:27</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Conteúdos</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-close"/></svg></span></header>
+            <div class="article">
+              <div class="chips"><span class="chip chip--ghost">Rotina</span><span class="chip chip--fill">6 min de leitura</span></div>
+              <h4>Como montar o ritual noturno perfeito</h4>
+              <div class="img" style="height:76px"><svg class="ic"><use href="#i-moon"/></svg></div>
+              <p class="t">O ritual noturno é uma sequência curta e repetida todas as noites, sempre na mesma ordem — é essa previsibilidade que sinaliza ao bebê que o dia terminou.</p>
+              <div class="lns"><i class="ln" style="width:100%"></i><i class="ln" style="width:94%"></i><i class="ln" style="width:70%"></i></div>
+              <div class="tipbox">
+                <div class="card__t"><svg class="ic"><use href="#i-sparkles"/></svg>Na prática</div>
+                <div class="check"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Banho morno, sem brincadeiras agitadas</span></div>
+                <div class="check"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Pijama e fralda no quarto já escurecido</span></div>
+                <div class="check"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Uma história curta ou canção sempre igual</span></div>
+                <div class="check"><span class="box box--on"><svg class="ic"><use href="#i-check"/></svg></span><span>Abraço, boa-noite e berço</span></div>
+              </div>
+            </div>
+            <div class="article-foot">
+              <button class="btn btn--block"><svg class="ic"><use href="#i-send"/></svg>Enviar para uma família</button>
+            </div>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Leitura em tela cheia, com cabeçalho mínimo e fechar no canto; a barra de abas dá lugar à ação principal.</li>
+            <li>“Na prática” resume os pontos-chave em uma caixa destacada, como no protótipo.</li>
+            <li><b>“Enviar para uma família”</b> abre um seletor de famílias e leva o artigo para a conversa, com toast de confirmação.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============================== 06 Noite ============================== -->
+  <section class="board-section" id="noite-fim">
+    <header class="sec-head">
+      <span class="sec-tag"><svg class="ic"><use href="#i-sunset"/></svg><span>Noite</span><i></i><span>06</span></span>
+      <h2>Financeiro, no fechamento do dia</h2>
+      <p>Recebidos, a receber, receita dos últimos meses e o registro rápido de um pagamento.</p>
+    </header>
+    <div class="frames">
+
+      <!-- 15 Financeiro -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">15</span><h3>Financeiro</h3><span class="tag">Mais › Financeiro</span></div>
+        <div class="phone" role="img" aria-label="Tela 15 — Financeiro: indicadores de recebido, a receber, receita de dezembro e famílias pagantes, gráfico dos últimos seis meses e lista de pagamentos.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="sb"><span>22:30</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+            <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Mais</span><span class="title" style="margin-left:2px">Financeiro</span><span class="spacer"></span><span class="icon-btn"><svg class="ic"><use href="#i-plus"/></svg></span></header>
+            <div class="screen-body">
+              <div class="kpis">
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-wallet"/></svg>Recebido</div><div class="v" style="font-size:16px">R$ 1.935</div><div class="n">recentes · <b>em dia</b></div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-clock"/></svg>A receber</div><div class="v" style="font-size:16px">R$ 745</div><div class="n">2 parcelas</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-chart"/></svg>Receita · dez.</div><div class="v" style="font-size:16px">R$ 6.280</div><div class="n"><b>+15%</b> vs. novembro</div></div>
+                <div class="kpi"><div class="k"><svg class="ic"><use href="#i-family"/></svg>Pagantes</div><div class="v">21</div><div class="n">de 24 ativas</div></div>
+              </div>
+              <section class="card">
+                <div class="card__t"><svg class="ic"><use href="#i-chart"/></svg>Receita · últimos 6 meses<span class="spacer"></span><em>em milhares</em></div>
+                <div class="bars">
+                  <div class="bar"><b>3,2</b><i style="height:44%"></i><span>jul</span></div>
+                  <div class="bar"><b>4,1</b><i style="height:58%"></i><span>ago</span></div>
+                  <div class="bar"><b>3,9</b><i style="height:54%"></i><span>set</span></div>
+                  <div class="bar"><b>4,9</b><i style="height:70%"></i><span>out</span></div>
+                  <div class="bar"><b>5,5</b><i style="height:80%"></i><span>nov</span></div>
+                  <div class="bar bar--hi"><b>6,3</b><i style="height:94%"></i><span>dez</span></div>
+                </div>
+              </section>
+              <section class="card" style="padding:8px 11px 3px">
+                <div class="card__t"><svg class="ic"><use href="#i-wallet"/></svg>Pagamentos</div>
+                <div class="row"><span class="av">FC</span><span class="g"><span class="name">Família Costa</span><span class="meta">Plano Completo · parcela 2/3 · hoje</span></span><span class="chip chip--fill">Pago</span></div>
+                <div class="row"><span class="av">JP</span><span class="g"><span class="name">Família Prado</span><span class="meta">Plano Essencial · parcela única · ontem</span></span><span class="chip chip--fill">Pago</span></div>
+                <div class="row"><span class="av">ML</span><span class="g"><span class="name">Família Lima</span><span class="meta">Plano Completo · parcela 1/3 · vence 30 dez</span></span><span class="chip chip--accent">Pendente</span></div>
+                <div class="row"><span class="av">CR</span><span class="g"><span class="name">Família Rocha</span><span class="meta">Primeiros Meses · parcela 1/2 · vence 02 jan</span></span><span class="chip chip--accent">Pendente</span></div>
+              </section>
+            </div>
+            <nav class="tabbar">
+              <span class="tab"><svg class="ic"><use href="#i-home"/></svg>Início</span>
+              <span class="tab"><svg class="ic"><use href="#i-family"/></svg>Famílias</span>
+              <span class="tab"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</span>
+              <span class="tab"><span class="tab__i"><svg class="ic"><use href="#i-chat"/></svg><i class="badge">6</i></span>Mensagens</span>
+              <span class="tab tab--on"><svg class="ic"><use href="#i-grid"/></svg>Mais</span>
+            </nav>
+            <div class="home-ind"><i></i></div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Quatro indicadores no topo: recebido, a receber, receita do mês e famílias pagantes — todos fictícios, como no protótipo.</li>
+            <li>Gráfico de barras dos últimos 6 meses com o mês atual em destaque.</li>
+            <li>Pagamentos com status em pílula (Pago / Pendente); toque na linha abre a família.</li>
+            <li>O “＋” abre o sheet <b>Registrar pagamento</b> (tela 16).</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <!-- 16 Registrar pagamento -->
+      <figure class="wf">
+        <div class="wf__head"><span class="wf__num">16</span><h3>Registrar pagamento</h3><span class="tag">Bottom sheet</span></div>
+        <div class="phone" role="img" aria-label="Tela 16 — Registrar pagamento: bottom sheet sobre o financeiro com família, descrição e valor.">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="ghost">
+              <div class="sb"><span>22:32</span><svg class="sb-ic" viewBox="0 0 36 12"><rect x="0" y="7" width="2.4" height="4" rx=".6" fill="currentColor"/><rect x="4" y="5" width="2.4" height="6" rx=".6" fill="currentColor"/><rect x="8" y="3" width="2.4" height="8" rx=".6" fill="currentColor"/><rect x="12" y="1" width="2.4" height="10" rx=".6" fill="currentColor"/><path d="M18.6 4.6a6.3 6.3 0 0 1 8 0M20.3 7a3.6 3.6 0 0 1 4.6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="22.6" cy="9.6" r="1" fill="currentColor"/><rect x="26.4" y="2" width="7.4" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="28.2" y="3.8" width="3.8" height="4.4" rx="1" fill="currentColor"/></svg></div>
+              <header class="appbar"><span class="back"><svg class="ic"><use href="#i-chev-l"/></svg>Mais</span><span class="title" style="margin-left:2px">Financeiro</span></header>
+              <div class="ghost__body">
+                <div class="kpis"><div class="card" style="height:56px;padding:0"></div><div class="card" style="height:56px;padding:0"></div><div class="card" style="height:56px;padding:0"></div><div class="card" style="height:56px;padding:0"></div></div>
+                <div class="card" style="height:100px"></div>
+                <div class="card" style="height:110px"></div>
+              </div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="sheet__head"><h4>Registrar pagamento</h4><span class="icon-btn"><svg class="ic"><use href="#i-close"/></svg></span></div>
+              <p class="m" style="margin-top:-3px">O pagamento entra no topo da lista como pago.</p>
+              <div><span class="flabel">Família</span><div class="field"><span>Maria Clara · Família Lima</span><span class="spacer"></span><svg class="ic" style="transform:rotate(90deg)"><use href="#i-chev-r"/></svg></div></div>
+              <div style="display:grid;grid-template-columns:1.3fr .7fr;gap:7px">
+                <div><span class="flabel">Descrição</span><div class="field"><span>Parcela do plano</span></div></div>
+                <div><span class="flabel">Valor (R$)</span><div class="field"><span>450,00</span></div></div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;padding:1px 2px 0">
+                <span class="m" style="flex:1">Forma de pagamento</span>
+                <span class="chip chip--filter">Pix</span><span class="chip chip--filter">Cartão</span><span class="chip chip--filter">Dinheiro</span>
+              </div>
+              <button class="btn btn--block"><svg class="ic"><use href="#i-check"/></svg>Registrar</button>
+              <div class="home-ind"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <ul class="notes">
+            <li>Mesmo padrão dos outros cadastros: bottom sheet, campos curtos e ação única.</li>
+            <li>Descrição e valor já vêm sugeridos; a forma de pagamento é um acréscimo opcional ao protótipo.</li>
+            <li>Ao registrar, o pagamento entra no topo da lista como “Pago” e os indicadores do topo são recalculados.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <footer class="board-foot">
+    <p><b>Somnaris</b> · Wireframes do aplicativo — documento de trabalho, média fidelidade.</p>
+    <p>Todos os nomes, horários, valores e indicadores são fictícios, como no protótipo. Próximo passo: validar a navegação com a consultora e evoluir para alta fidelidade com a paleta dia → noite do site.</p>
+  </footer>
+
+</main>
+</body>
+</html>
