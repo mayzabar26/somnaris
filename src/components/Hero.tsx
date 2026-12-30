@@ -83,10 +83,10 @@ export function Hero({ onOpenContact }: HeroProps) {
             </button>
             <a
               className="link-cta"
-              href="#approach"
+              href="#why"
               onClick={(event) => {
                 event.preventDefault()
-                scrollToSection('approach', reduced)
+                scrollToSection('why', reduced)
               }}
             >
               <span className="link-cta__icon" aria-hidden="true">

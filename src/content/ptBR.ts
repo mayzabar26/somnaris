@@ -41,7 +41,7 @@ export const ptBR: SiteContent = {
   nav: [
     { id: 'home', label: 'Início', mood: 'morning' as MoodId },
     { id: 'about', label: 'Sobre', mood: 'daylight' as MoodId },
-    { id: 'approach', label: 'O App', mood: 'afternoon' as MoodId },
+    { id: 'why', label: 'Por que a Somnaris', mood: 'afternoon' as MoodId },
     { id: 'journey', label: 'Como Funciona', mood: 'sunset' as MoodId },
     { id: 'contact', label: 'Contato', mood: 'night' as MoodId },
   ],
@@ -72,7 +72,7 @@ export const ptBR: SiteContent = {
     titleLine2: ['Menos rotina manual. ', 'Mais cuidado.'],
     supporting: 'Famílias, registros, planos, agenda, mensagens e financeiro em um só app.',
     primaryCta: 'Quero conhecer o app',
-    secondaryCta: 'Ver o que tem no app',
+    secondaryCta: 'Por que a Somnaris',
     scrollHint: 'Role para acompanhar o dia',
     watermark: 'Somnaris',
   },
@@ -113,104 +113,6 @@ export const ptBR: SiteContent = {
     detailCaption: 'Para quem cuida do sono',
   },
 
-  approach: {
-    phase: 'Tarde',
-    phaseIndex: '03',
-    eyebrow: 'O App',
-    titleLead: 'Tudo o que a sua consultoria precisa, em ',
-    titleEm: 'um só app.',
-    intro: 'Cada recurso foi pensado para tirar o peso da rotina manual.',
-    services: [
-      {
-        id: 'painel',
-        icon: 'compass' as IconName,
-        title: 'Painel do dia',
-        summary: 'O que precisa de atenção hoje, em uma só tela.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Famílias e acompanhamentos em andamento',
-          'Compromissos e mensagens do dia',
-          'Atalhos para registrar, responder e planejar',
-        ],
-      },
-      {
-        id: 'familias',
-        icon: 'family' as IconName,
-        title: 'Famílias',
-        summary: 'Cada família com a sua história completa.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Lista com busca e filtros',
-          'Novo cadastro em poucos passos',
-          'Histórico e acompanhamento reunidos',
-        ],
-      },
-      {
-        id: 'agenda',
-        icon: 'calendar' as IconName,
-        title: 'Agenda',
-        summary: 'Consultas e retornos em uma agenda semanal clara.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Visão semanal dos atendimentos',
-          'Novos compromissos em poucos passos',
-          'Próximos atendimentos em destaque',
-        ],
-      },
-      {
-        id: 'registros',
-        icon: 'moon' as IconName,
-        title: 'Registros de sono',
-        summary: 'Um diário de sono por família, dia após dia.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Registros adicionados por família',
-          'Histórico ao longo das semanas',
-          'Base concreta para cada ajuste',
-        ],
-      },
-      {
-        id: 'planos',
-        icon: 'sparkles' as IconName,
-        title: 'Planos de sono',
-        summary: 'Planos e rotinas claros para cada família.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Planos organizados por família',
-          'Rotinas para o dia a dia em casa',
-          'Orientações e próximos passos',
-        ],
-      },
-      {
-        id: 'mensagens',
-        icon: 'chat' as IconName,
-        title: 'Mensagens e conteúdos',
-        summary: 'Conversas e conteúdos de apoio no mesmo lugar.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Conversas organizadas por família',
-          'Conteúdos de apoio compartilhados pelo app',
-          'Histórico sempre à mão',
-        ],
-      },
-      {
-        id: 'financeiro',
-        icon: 'wallet' as IconName,
-        title: 'Financeiro',
-        summary: 'Pagamentos e recebimentos organizados.',
-        includesTitle: 'Inclui',
-        includes: [
-          'Valores a receber e já recebidos',
-          'Registro de pagamentos em poucos passos',
-          'Fechamento do mês mais transparente',
-        ],
-      },
-    ],
-    explore: 'Ver recursos',
-    hide: 'Ocultar recursos',
-    note: 'Recursos do protótipo em desenvolvimento — nomes e telas podem mudar até o lançamento.',
-  },
-
   journey: {
     phase: 'Pôr do Sol',
     phaseIndex: '04',
@@ -245,8 +147,8 @@ export const ptBR: SiteContent = {
   },
 
   why: {
-    phase: 'Crepúsculo',
-    phaseIndex: '05',
+    phase: 'Tarde',
+    phaseIndex: '03',
     eyebrow: 'Por que a Somnaris',
     titleLead: 'Feito para quem cuida ',
     titleEm: 'do sono.',
@@ -282,7 +184,7 @@ export const ptBR: SiteContent = {
 
   contact: {
     phase: 'Noite',
-    phaseIndex: '06',
+    phaseIndex: '05',
     eyebrow: 'Fale com a gente',
     titleLead: 'Vamos deixar a sua consultoria ',
     titleEm: 'mais leve.',

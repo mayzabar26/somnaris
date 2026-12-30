@@ -5,23 +5,18 @@ export type IconName =
   | 'sun'
   | 'sunset'
   | 'moon'
-  | 'chat'
   | 'sparkles'
   | 'family'
   | 'chart'
   | 'compass'
   | 'feather'
   | 'sliders'
-  | 'sprout'
-  | 'calendar'
-  | 'wallet'
 
 export type UiIconName =
   | IconName
   | 'arrowRight'
   | 'arrowDown'
   | 'arrowUpRight'
-  | 'arrowLeft'
   | 'plus'
   | 'check'
   | 'close'
@@ -66,13 +61,6 @@ const ICONS: Record<UiIconName, ReactNode> = {
     </>
   ),
   moon: <path d="M20.2 14.4A8.6 8.6 0 1 1 9.5 3.8a6.9 6.9 0 0 0 10.7 10.6Z" />,
-  chat: (
-    <>
-      <path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v6.8a2.6 2.6 0 0 1-2.6 2.6h-5.2L8 20v-4H6.6A2.6 2.6 0 0 1 4 13.4Z" />
-      <path d="M8.4 8.6h7.2" />
-      <path d="M8.4 11.6h4.6" />
-    </>
-  ),
   sparkles: (
     <>
       <path d="M10.6 4.2l1.6 4.3 4.3 1.5-4.3 1.6-1.6 4.3-1.6-4.3L4.7 10l4.3-1.5Z" />
@@ -118,32 +106,6 @@ const ICONS: Record<UiIconName, ReactNode> = {
       <circle cx="8.8" cy="16.6" r="2.4" />
     </>
   ),
-  sprout: (
-    <>
-      <path d="M12 20.6v-8.4" />
-      <path d="M12 12.2c0-3.7 2.6-5.8 6.3-5.8 0 3.7-2.6 5.8-6.3 5.8Z" />
-      <path d="M12 14.8c0-2.9-2-4.6-5.1-4.6 0 2.9 2 4.6 5.1 4.6Z" />
-      <path d="M7.4 20.6h9.2" />
-    </>
-  ),
-  calendar: (
-    <>
-      <rect x="3.8" y="5.2" width="16.4" height="14.8" rx="3.2" />
-      <path d="M3.8 9.8h16.4" />
-      <path d="M8.2 3.2v3.4" />
-      <path d="M15.8 3.2v3.4" />
-      <path d="M8.4 13.8h2.2" />
-      <path d="M13.4 13.8h2.2" />
-      <path d="M8.4 16.9h2.2" />
-    </>
-  ),
-  wallet: (
-    <>
-      <path d="M4 7.6A2.6 2.6 0 0 1 6.6 5h10.2A2.6 2.6 0 0 1 19.4 7.6v10.2a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 17.8Z" />
-      <path d="M4 9.2h12.4a2 2 0 0 1 2 2v2.4a2 2 0 0 1-2 2H4" />
-      <circle cx="15.6" cy="12.4" r="1" fill="currentColor" stroke="none" />
-    </>
-  ),
   arrowRight: (
     <>
       <path d="M4 12h15.2" />
@@ -160,12 +122,6 @@ const ICONS: Record<UiIconName, ReactNode> = {
     <>
       <path d="M7 17L17 7" />
       <path d="M8.2 7H17v8.8" />
-    </>
-  ),
-  arrowLeft: (
-    <>
-      <path d="M20 12H4.8" />
-      <path d="M10.6 6.2L4.8 12l5.8 5.8" />
     </>
   ),
   plus: (

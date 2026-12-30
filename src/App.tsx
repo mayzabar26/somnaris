@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import { About } from './components/About'
-import { Approach } from './components/Approach'
 import { ContactCta } from './components/ContactCta'
 import { ContactDialog } from './components/ContactDialog'
 import { DayClock } from './components/DayClock'
@@ -56,9 +55,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero onOpenContact={openContact} />
         <About />
-        <Approach />
-        <Journey />
         <Why />
+        <Journey />
         <ContactCta onOpenContact={openContact} />
       </main>
       <Footer onOpenLegal={setLegalKind} />

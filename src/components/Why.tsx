@@ -11,13 +11,13 @@ export function Why() {
       id="why"
       className="section section--why"
       data-day-section
-      data-nav-section="journey"
+      data-nav-section="why"
       aria-labelledby="why-title"
     >
       <div className="container why">
         <div className="why__intro">
           <div data-reveal="up">
-            <PhaseTag icon="moon" eyebrow={why.eyebrow} phase={why.phase} index={why.phaseIndex} />
+            <PhaseTag icon="sun" eyebrow={why.eyebrow} phase={why.phase} index={why.phaseIndex} />
           </div>
           <h2 id="why-title" className="section-title" data-reveal="up" style={cssVars({ '--reveal-delay': '70ms' })}>
             {why.titleLead}

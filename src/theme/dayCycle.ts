@@ -16,12 +16,12 @@ export interface DayAnchor {
 export const DAY_ANCHORS: DayAnchor[] = [
   { mood: 'morning', section: 'home', frac: 0 },
   { mood: 'daylight', section: 'about', frac: 0 },
-  { mood: 'afternoon', section: 'approach', frac: 0 },
-  { mood: 'golden', section: 'journey', frac: 0.08 },
-  { mood: 'sunset', section: 'journey', frac: 0.7 },
-  { mood: 'twilight', section: 'why', frac: 0 },
-  { mood: 'evening', section: 'why', frac: 0.45 },
-  { mood: 'night', section: 'contact', frac: 0.15 },
+  { mood: 'afternoon', section: 'why', frac: 0 },
+  { mood: 'golden', section: 'journey', frac: 0.06 },
+  { mood: 'sunset', section: 'journey', frac: 0.5 },
+  { mood: 'twilight', section: 'journey', frac: 0.9 },
+  { mood: 'evening', section: 'contact', frac: 0 },
+  { mood: 'night', section: 'contact', frac: 0.25 },
 ]
 
 export interface DaySnapshot {

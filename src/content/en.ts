@@ -41,7 +41,7 @@ export const en = {
   nav: [
     { id: 'home', label: 'Home', mood: 'morning' as MoodId },
     { id: 'about', label: 'About', mood: 'daylight' as MoodId },
-    { id: 'approach', label: 'The App', mood: 'afternoon' as MoodId },
+    { id: 'why', label: 'Why Somnaris', mood: 'afternoon' as MoodId },
     { id: 'journey', label: 'How It Works', mood: 'sunset' as MoodId },
     { id: 'contact', label: 'Contact', mood: 'night' as MoodId },
   ],
@@ -72,7 +72,7 @@ export const en = {
     titleLine2: ['Less busywork. ', 'More care.'],
     supporting: 'Families, sleep logs, plans, calendar, messages and finances in one app.',
     primaryCta: 'I want to see the app',
-    secondaryCta: 'See what’s inside',
+    secondaryCta: 'Why Somnaris',
     scrollHint: 'Scroll to follow the day',
     watermark: 'Somnaris',
   },
@@ -113,104 +113,6 @@ export const en = {
     detailCaption: 'For those who care for sleep',
   },
 
-  approach: {
-    phase: 'Afternoon',
-    phaseIndex: '03',
-    eyebrow: 'The App',
-    titleLead: 'Everything your practice needs, in ',
-    titleEm: 'one app.',
-    intro: 'Every feature is designed to take the weight off manual work.',
-    services: [
-      {
-        id: 'painel',
-        icon: 'compass' as IconName,
-        title: 'Daily dashboard',
-        summary: 'What needs attention today, on one screen.',
-        includesTitle: 'Includes',
-        includes: [
-          'Families and ongoing follow-ups',
-          'Today’s appointments and messages',
-          'Shortcuts to log, reply and plan',
-        ],
-      },
-      {
-        id: 'familias',
-        icon: 'family' as IconName,
-        title: 'Families',
-        summary: 'Each family with its full story.',
-        includesTitle: 'Includes',
-        includes: [
-          'List with search and filters',
-          'New family in a few steps',
-          'History and follow-up together',
-        ],
-      },
-      {
-        id: 'agenda',
-        icon: 'calendar' as IconName,
-        title: 'Calendar',
-        summary: 'Consultations and follow-ups in a clear weekly calendar.',
-        includesTitle: 'Includes',
-        includes: [
-          'Weekly view of appointments',
-          'New appointments in a few steps',
-          'Upcoming appointments highlighted',
-        ],
-      },
-      {
-        id: 'registros',
-        icon: 'moon' as IconName,
-        title: 'Sleep logs',
-        summary: 'A sleep diary for each family, day by day.',
-        includesTitle: 'Includes',
-        includes: [
-          'Sleep entries per family',
-          'History across the weeks',
-          'Concrete base for each adjustment',
-        ],
-      },
-      {
-        id: 'planos',
-        icon: 'sparkles' as IconName,
-        title: 'Sleep plans',
-        summary: 'Clear plans and routines for each family.',
-        includesTitle: 'Includes',
-        includes: [
-          'Plans organised by family',
-          'Routines for everyday life at home',
-          'Guidance and next steps',
-        ],
-      },
-      {
-        id: 'mensagens',
-        icon: 'chat' as IconName,
-        title: 'Messages & content',
-        summary: 'Conversations and supportive content in one place.',
-        includesTitle: 'Includes',
-        includes: [
-          'Conversations organised by family',
-          'Supportive content shared in the app',
-          'History always at hand',
-        ],
-      },
-      {
-        id: 'financeiro',
-        icon: 'wallet' as IconName,
-        title: 'Finances',
-        summary: 'Payments and income organised.',
-        includesTitle: 'Includes',
-        includes: [
-          'Amounts due and already received',
-          'Recording payments in a few steps',
-          'A clearer monthly close',
-        ],
-      },
-    ],
-    explore: 'Explore features',
-    hide: 'Hide features',
-    note: 'Prototype features in development — names and screens may change before launch.',
-  },
-
   journey: {
     phase: 'Sunset',
     phaseIndex: '04',
@@ -245,8 +147,8 @@ export const en = {
   },
 
   why: {
-    phase: 'Twilight',
-    phaseIndex: '05',
+    phase: 'Afternoon',
+    phaseIndex: '03',
     eyebrow: 'Why Somnaris',
     titleLead: 'Built for those who care ',
     titleEm: 'for sleep.',
@@ -282,7 +184,7 @@ export const en = {
 
   contact: {
     phase: 'Night',
-    phaseIndex: '06',
+    phaseIndex: '05',
     eyebrow: 'Get in Touch',
     titleLead: 'Let’s make your practice ',
     titleEm: 'lighter.',
