@@ -20,8 +20,8 @@ export const DAY_ANCHORS: DayAnchor[] = [
   { mood: 'golden', section: 'journey', frac: 0.08 },
   { mood: 'sunset', section: 'journey', frac: 0.7 },
   { mood: 'twilight', section: 'why', frac: 0 },
-  { mood: 'evening', section: 'testimonials', frac: 0 },
-  { mood: 'night', section: 'contact', frac: 0 },
+  { mood: 'evening', section: 'why', frac: 0.45 },
+  { mood: 'night', section: 'contact', frac: 0.15 },
 ]
 
 export interface DaySnapshot {

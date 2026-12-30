@@ -10,7 +10,6 @@ import { Hero } from './components/Hero'
 import { Journey } from './components/Journey'
 import { LegalDialog, type LegalKind } from './components/LegalDialog'
 import { SkyBackdrop } from './components/SkyBackdrop'
-import { Testimonials } from './components/Testimonials'
 import { Why } from './components/Why'
 import { content } from './content'
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
@@ -60,7 +59,6 @@ export default function App() {
         <Approach />
         <Journey />
         <Why />
-        <Testimonials />
         <ContactCta onOpenContact={openContact} />
       </main>
       <Footer onOpenLegal={setLegalKind} />

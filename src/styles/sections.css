@@ -127,31 +127,31 @@
 
 .about__text {
   display: grid;
-  gap: 14px;
-  margin-top: 22px;
-  max-width: 56ch;
+  gap: 10px;
+  margin-top: 18px;
+  max-width: 50ch;
   color: var(--soft);
-  font-size: 1.02rem;
-  line-height: 1.72;
+  font-size: 0.96rem;
+  line-height: 1.66;
 }
 
 .about__lead {
   color: var(--text);
-  font-size: clamp(1.08rem, 1.35vw, 1.2rem);
-  line-height: 1.64;
+  font-size: clamp(1.02rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
   font-weight: 500;
 }
 
 .about__values {
   display: grid;
-  margin-top: 32px;
+  margin-top: 26px;
 }
 
 .value-item {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  padding: 17px 0;
+  gap: 14px;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -166,16 +166,16 @@
 
 .value-item__body h3 {
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 750;
   letter-spacing: -0.005em;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .value-item__body p {
   color: var(--soft);
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.88rem;
+  line-height: 1.56;
 }
 
 /* ---------------------------------------------------------------------------
@@ -205,7 +205,7 @@
   grid-column: span 2;
   display: flex;
   flex-direction: column;
-  padding: clamp(22px, 2.6vw, 32px);
+  padding: clamp(20px, 2.2vw, 28px);
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -254,7 +254,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: clamp(22px, 2.6vw, 34px);
+  margin-bottom: clamp(18px, 2vw, 26px);
 }
 
 .service-card:hover .icon-tile {
@@ -271,19 +271,19 @@
 
 .service-card__title {
   position: relative;
-  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
-  line-height: 1.16;
+  font-size: clamp(1.14rem, 1.5vw, 1.34rem);
+  line-height: 1.18;
   font-weight: 520;
   letter-spacing: -0.015em;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .service-card__summary {
   position: relative;
   color: var(--soft);
-  font-size: 0.95rem;
-  line-height: 1.66;
-  margin-bottom: 22px;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  margin-bottom: 18px;
 }
 
 .service-card__toggle {
@@ -679,8 +679,8 @@
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(16px, 2.2vw, 24px);
-  padding: clamp(20px, 2.6vw, 30px) clamp(18px, 2.4vw, 30px);
+  gap: clamp(14px, 1.8vw, 20px);
+  padding: clamp(18px, 2.1vw, 24px) clamp(16px, 2.1vw, 26px);
   border-radius: var(--radius-lg);
   border: 1px solid transparent;
   transition:
@@ -701,7 +701,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 450;
-  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
   line-height: 1;
   min-width: 1.4em;
   color: color-mix(in srgb, var(--text) 26%, transparent);
@@ -722,17 +722,17 @@
 }
 
 .journey__step h3 {
-  margin-bottom: 9px;
-  font-size: clamp(1.25rem, 1.9vw, 1.52rem);
-  line-height: 1.18;
+  margin-bottom: 6px;
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+  line-height: 1.2;
   font-weight: 520;
   letter-spacing: -0.015em;
 }
 
 .journey__step-body > p:last-child {
   color: var(--soft);
-  font-size: 0.95rem;
-  line-height: 1.68;
+  font-size: 0.9rem;
+  line-height: 1.6;
   transition: color 0.5s ease;
 }
 
@@ -745,11 +745,11 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: clamp(28px, 4vw, 46px);
+  margin-top: clamp(24px, 3vw, 38px);
   text-align: center;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
   color: var(--soft);
 }
 
@@ -867,8 +867,8 @@
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
   align-items: start;
-  gap: clamp(14px, 2vw, 22px);
-  padding: clamp(20px, 2.4vw, 28px) clamp(12px, 1.6vw, 20px);
+  gap: clamp(12px, 1.6vw, 18px);
+  padding: clamp(16px, 2vw, 22px) clamp(10px, 1.4vw, 18px);
   border-top: 1px solid var(--line);
   border-radius: var(--radius-md);
   transition:
@@ -900,226 +900,17 @@
 }
 
 .why-item__body h3 {
-  margin-bottom: 6px;
-  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  margin-bottom: 4px;
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
   font-weight: 520;
   letter-spacing: -0.012em;
 }
 
 .why-item__body p {
-  max-width: 52ch;
+  max-width: 50ch;
   color: var(--soft);
-  font-size: 0.95rem;
-  line-height: 1.66;
-}
-
-/* ---------------------------------------------------------------------------
-   Testimonials — early night
---------------------------------------------------------------------------- */
-.testimonials {
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 76px);
-}
-
-.testimonials__disclosure {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 44ch;
-  margin-top: 24px;
-  color: var(--soft);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   line-height: 1.6;
-}
-
-.testimonials__disclosure-icon {
-  width: 17px;
-  height: 17px;
-  flex: none;
-  margin-top: 2px;
-  color: var(--accent-text);
-}
-
-.testimonial-card {
-  position: relative;
-  padding: clamp(22px, 3vw, 38px);
-  border-radius: clamp(24px, 3vw, 36px);
-  background: linear-gradient(
-    165deg,
-    color-mix(in srgb, var(--surface-strong) 74%, transparent),
-    color-mix(in srgb, var(--surface) 60%, transparent)
-  );
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  backdrop-filter: blur(22px) saturate(1.25);
-  box-shadow: 0 40px 84px -46px var(--shadow);
-  overflow: hidden;
-}
-
-.testimonial-card::before {
-  content: '';
-  position: absolute;
-  top: -120px;
-  right: -90px;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow-b) 0%, transparent 68%);
-  pointer-events: none;
-}
-
-.testimonial-card__top {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: clamp(20px, 3vw, 32px);
-}
-
-.testimonial-card__count {
-  font-size: 0.74rem;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--soft);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.testimonial-card__stage {
-  position: relative;
-  min-height: clamp(232px, 24vw, 258px);
-  touch-action: pan-y;
-}
-
-.testimonial-slide {
-  animation: slideIn 0.6s var(--ease-out) both;
-}
-
-.testimonial-slide[hidden] {
-  display: none;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.testimonial-slide__mark {
-  display: block;
-  height: 0.46em;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 600;
-  font-size: clamp(3.4rem, 4.8vw, 4.4rem);
-  line-height: 0.95;
-  color: var(--accent-text);
-}
-
-.testimonial-slide__quote {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 440;
-  font-size: clamp(1.28rem, 2vw, 1.66rem);
-  line-height: 1.44;
-  letter-spacing: -0.012em;
-  color: var(--text);
-  text-wrap: pretty;
-}
-
-.testimonial-slide__caption {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: clamp(20px, 3vw, 28px);
-  padding-top: clamp(16px, 2vw, 22px);
-  border-top: 1px solid var(--line);
-}
-
-.testimonial-slide__avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--text) 36%, transparent);
-  background: color-mix(in srgb, var(--surface-strong) 50%, transparent);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--soft);
-}
-
-.testimonial-slide__meta {
-  display: grid;
-  gap: 2px;
-}
-
-.testimonial-slide__meta strong {
-  font-size: 0.92rem;
-  font-weight: 750;
-}
-
-.testimonial-slide__meta span {
-  font-size: 0.82rem;
-  color: var(--soft);
-}
-
-.testimonial-card__controls {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: clamp(18px, 2.6vw, 26px);
-}
-
-.testimonial-dots {
-  display: flex;
-  align-items: center;
-}
-
-.testimonial-dot {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-}
-
-.testimonial-dot::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 28%, transparent);
-  transition:
-    width 0.45s var(--ease-out),
-    background-color 0.35s ease;
-}
-
-.testimonial-dot:hover::before {
-  background: color-mix(in srgb, var(--text) 55%, transparent);
-}
-
-.testimonial-dot[aria-current='true']::before {
-  width: 24px;
-  background: var(--accent-text);
-}
-
-.testimonial-arrows {
-  display: flex;
-  gap: 10px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1127,7 +918,7 @@
 --------------------------------------------------------------------------- */
 .contact {
   position: relative;
-  padding-block: clamp(124px, 15vw, 200px) clamp(140px, 16vw, 210px);
+  padding-block: clamp(104px, 12vw, 164px) clamp(116px, 13vw, 176px);
   overflow: hidden;
   text-align: center;
 }
@@ -1239,10 +1030,10 @@
 }
 
 .contact__title {
-  margin-top: 26px;
+  margin-top: 22px;
   max-width: 15ch;
-  font-size: clamp(2.5rem, 5.8vw, 4.9rem);
-  line-height: 1.03;
+  font-size: clamp(2.1rem, 4.4vw, 3.7rem);
+  line-height: 1.05;
   letter-spacing: -0.028em;
   font-weight: 460;
   text-shadow: 0 0 44px color-mix(in srgb, var(--accent) 24%, transparent);
@@ -1253,24 +1044,24 @@
 }
 
 .contact__supporting {
-  margin-top: 22px;
+  margin-top: 18px;
   max-width: 38ch;
   color: var(--soft);
-  font-size: clamp(1.04rem, 1.5vw, 1.2rem);
-  line-height: 1.66;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.62;
 }
 
 .contact__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-top: 36px;
+  gap: 16px;
+  margin-top: 30px;
 }
 
 .contact__cta {
-  padding: 20px 38px;
-  font-size: 1.04rem;
+  padding: 18px 34px;
+  font-size: 1rem;
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent),
     0 18px 54px -12px color-mix(in srgb, var(--accent) 42%, transparent),
@@ -1308,8 +1099,7 @@
 --------------------------------------------------------------------------- */
 @media (max-width: 980px) {
   .about,
-  .why,
-  .testimonials {
+  .why {
     grid-template-columns: 1fr;
   }
 
@@ -1353,10 +1143,6 @@
 
   .why__motif {
     display: none;
-  }
-
-  .testimonials {
-    gap: 34px;
   }
 
   /* Journey stacks: arc card, photo, sticky mini progress + steps */
@@ -1491,14 +1277,6 @@
 
   .journey__step-num {
     display: none;
-  }
-
-  .testimonial-card__stage {
-    min-height: 280px;
-  }
-
-  .testimonial-slide__quote {
-    font-size: 1.2rem;
   }
 
   .contact__hint {

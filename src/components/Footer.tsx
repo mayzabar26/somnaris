@@ -2,7 +2,7 @@ import type { MouseEvent as ReactMouseEvent } from 'react'
 import { content } from '../content'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { scrollToSection } from '../lib/scroll'
-import { BrandMark, Icon } from './Icons'
+import { BrandMark } from './Icons'
 import type { LegalKind } from './LegalDialog'
 
 interface FooterProps {
@@ -11,7 +11,7 @@ interface FooterProps {
 
 export function Footer({ onOpenLegal }: FooterProps) {
   const reduced = usePrefersReducedMotion()
-  const { footer, brand, nav, a11y } = content
+  const { footer, brand, a11y } = content
 
   const handleNavClick = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -30,7 +30,6 @@ export function Footer({ onOpenLegal }: FooterProps) {
               </span>
               <span className="brand__name">{brand.name}</span>
             </a>
-            <p className="site-footer__desc">{footer.description}</p>
 
             <div className="site-footer__social">
               <p className="site-footer__heading">{footer.socialTitle}</p>
@@ -47,19 +46,6 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </div>
           </div>
 
-          <nav className="site-footer__col" aria-label={footer.exploreTitle}>
-            <p className="site-footer__heading">{footer.exploreTitle}</p>
-            <ul className="footer-links">
-              {nav.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} onClick={(event) => handleNavClick(event, item.id)}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="site-footer__col">
             <p className="site-footer__heading">{footer.contactTitle}</p>
             <dl className="footer-contact">
@@ -70,16 +56,11 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 </div>
               ))}
             </dl>
-            <p className="footer-note">
-              <Icon name="info" />
-              <span>{footer.contactNote}</span>
-            </p>
           </div>
         </div>
 
         <div className="site-footer__bottom">
           <p>{footer.copyright(new Date().getFullYear())}</p>
-          <p className="site-footer__made">{footer.madeWith}</p>
           <div className="site-footer__legal">
             <button type="button" className="link-btn" onClick={() => onOpenLegal('privacy')}>
               {footer.privacy}

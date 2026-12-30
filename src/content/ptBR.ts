@@ -10,7 +10,7 @@ export const ptBR: SiteContent = {
   meta: {
     title: 'Somnaris — O App para Consultores de Sono',
     description:
-      'Somnaris é o app que organiza o dia a dia da consultoria de sono: famílias, registros, planos, agenda, mensagens e financeiro em um só lugar.',
+      'Somnaris é o app que organiza a rotina da consultoria de sono: famílias, registros, planos, agenda, mensagens e financeiro em um só lugar.',
   },
 
   brand: {
@@ -43,7 +43,6 @@ export const ptBR: SiteContent = {
     { id: 'about', label: 'Sobre', mood: 'daylight' as MoodId },
     { id: 'approach', label: 'O App', mood: 'afternoon' as MoodId },
     { id: 'journey', label: 'Como Funciona', mood: 'sunset' as MoodId },
-    { id: 'testimonials', label: 'Depoimentos', mood: 'evening' as MoodId },
     { id: 'contact', label: 'Contato', mood: 'night' as MoodId },
   ],
 
@@ -56,7 +55,7 @@ export const ptBR: SiteContent = {
     ariaLabel: 'O relógio do dia da Somnaris. Escolha um momento do dia para ir até lá.',
     photoAlt:
       'Uma criança pequena dormindo tranquila em luz suave da manhã, ao lado de uma janela iluminada pelo sol com cortinas de linho.',
-    caption: 'O dia inteiro da sua consultoria',
+    caption: 'O dia da sua consultoria',
     stations: [
       { mood: 'morning' as MoodId, label: 'Manhã', hint: 'Início', target: 'home', icon: 'sunrise' as IconName },
       { mood: 'daylight' as MoodId, label: 'Luz do Dia', hint: 'Sobre', target: 'about', icon: 'sun' as IconName },
@@ -71,8 +70,7 @@ export const ptBR: SiteContent = {
     eyebrow: 'Para consultores do sono',
     titleLine1: ['O app feito para ', 'consultores do sono.'],
     titleLine2: ['Menos rotina manual. ', 'Mais cuidado.'],
-    supporting:
-      'Famílias, registros de sono, planos, agenda, mensagens e financeiro em um só app — para você acompanhar cada família de perto e cuidar do que realmente importa: o sono.',
+    supporting: 'Famílias, registros, planos, agenda, mensagens e financeiro em um só app.',
     primaryCta: 'Quero conhecer o app',
     secondaryCta: 'Ver o que tem no app',
     scrollHint: 'Role para acompanhar o dia',
@@ -86,24 +84,24 @@ export const ptBR: SiteContent = {
     titleLead: 'A sua consultoria merece uma rotina ',
     titleEm: 'mais leve.',
     paragraphs: [
-      'A Somnaris nasceu de dentro da rotina de quem consulta o sono: agendas espalhadas, registros em cadernos e planilhas, mensagens que se acumulam e famílias que merecem atenção de verdade. O app reúne tudo isso em um lugar pensado para o dia a dia do consultor.',
-      'Do primeiro contato ao acompanhamento contínuo, cada família ganha uma história completa e organizada — e você ganha tempo para o que faz diferença: escutar, orientar e acompanhar a evolução de perto.',
+      'A Somnaris nasceu da rotina real de quem consulta o sono.',
+      'Famílias, registros, planos e mensagens organizados em um só lugar.',
     ],
     values: [
       {
         icon: 'compass' as IconName,
         title: 'Pensado para a sua rotina',
-        text: 'Cada tela parte do jeito como o consultor realmente trabalha: poucos toques, informação clara e nada de burocracia.',
+        text: 'Poucos toques, informação clara e nada de burocracia.',
       },
       {
         icon: 'family' as IconName,
         title: 'Cada família por inteiro',
-        text: 'Histórico, registros, planos e conversas de cada família organizados em um só lugar, fáceis de encontrar quando você precisa.',
+        text: 'Histórico, registros, planos e conversas em um só lugar.',
       },
       {
         icon: 'chart' as IconName,
         title: 'Evolução que dá para ver',
-        text: 'Registros de sono e acompanhamento ao longo das semanas ajudam você a mostrar o progresso e ajustar o plano com segurança.',
+        text: 'Acompanhe o progresso e ajuste o plano com clareza.',
       },
     ],
     imageMainAlt:
@@ -121,104 +119,96 @@ export const ptBR: SiteContent = {
     eyebrow: 'O App',
     titleLead: 'Tudo o que a sua consultoria precisa, em ',
     titleEm: 'um só app.',
-    intro:
-      'Conheça os recursos do Somnaris: cada parte do app foi pensada para tirar o peso da rotina manual e deixar mais espaço para o acompanhamento das famílias.',
+    intro: 'Cada recurso foi pensado para tirar o peso da rotina manual.',
     services: [
       {
         id: 'painel',
         icon: 'compass' as IconName,
         title: 'Painel do dia',
-        summary:
-          'Ao abrir o app, você vê o que precisa de atenção hoje: famílias acompanhadas, compromissos, mensagens e pendências em uma visão só.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'O que precisa de atenção hoje, em uma só tela.',
+        includesTitle: 'Inclui',
         includes: [
-          'Visão geral das famílias e dos acompanhamentos em andamento',
-          'Compromissos e mensagens do dia em destaque',
-          'Atalhos para registrar, responder e planejar sem perder tempo',
+          'Famílias e acompanhamentos em andamento',
+          'Compromissos e mensagens do dia',
+          'Atalhos para registrar, responder e planejar',
         ],
       },
       {
         id: 'familias',
         icon: 'family' as IconName,
         title: 'Famílias',
-        summary:
-          'Cada família com a sua história completa: dados, contatos, registros, planos e conversas organizados juntos.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Cada família com a sua história completa.',
+        includesTitle: 'Inclui',
         includes: [
-          'Lista de famílias com busca e filtros',
-          'Cadastro de uma nova família em poucos passos',
-          'Página da família reunindo histórico e acompanhamento',
+          'Lista com busca e filtros',
+          'Novo cadastro em poucos passos',
+          'Histórico e acompanhamento reunidos',
         ],
       },
       {
         id: 'agenda',
         icon: 'calendar' as IconName,
         title: 'Agenda',
-        summary:
-          'Consultas, retornos e lembretes organizados em uma agenda semanal clara, para nenhum compromisso passar batido.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Consultas e retornos em uma agenda semanal clara.',
+        includesTitle: 'Inclui',
         includes: [
-          'Visão semanal dos atendimentos e retornos',
-          'Cadastro rápido de novos compromissos',
-          'Próximos atendimentos em destaque no painel do dia',
+          'Visão semanal dos atendimentos',
+          'Novos compromissos em poucos passos',
+          'Próximos atendimentos em destaque',
         ],
       },
       {
         id: 'registros',
         icon: 'moon' as IconName,
         title: 'Registros de sono',
-        summary:
-          'Um diário de sono por família, com registros organizados ao longo dos dias para acompanhar a rotina real de cada criança.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Um diário de sono por família, dia após dia.',
+        includesTitle: 'Inclui',
         includes: [
-          'Registros de sono adicionados e consultados por família',
-          'Histórico organizado ao longo das semanas',
-          'Uma base concreta para orientar cada conversa e ajuste',
+          'Registros adicionados por família',
+          'Histórico ao longo das semanas',
+          'Base concreta para cada ajuste',
         ],
       },
       {
         id: 'planos',
         icon: 'sparkles' as IconName,
         title: 'Planos de sono',
-        summary:
-          'Planos e rotinas sugeridas para cada família, estruturados de forma clara e fáceis de revisar com os responsáveis.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Planos e rotinas claros para cada família.',
+        includesTitle: 'Inclui',
         includes: [
-          'Planos de sono organizados por família',
-          'Rotinas sugeridas para apoiar o dia a dia em casa',
-          'Espaço para registrar orientações e próximos passos',
+          'Planos organizados por família',
+          'Rotinas para o dia a dia em casa',
+          'Orientações e próximos passos',
         ],
       },
       {
         id: 'mensagens',
         icon: 'chat' as IconName,
         title: 'Mensagens e conteúdos',
-        summary:
-          'Converse com cada família em um só lugar e compartilhe conteúdos de apoio sem alternar entre vários aplicativos.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Conversas e conteúdos de apoio no mesmo lugar.',
+        includesTitle: 'Inclui',
         includes: [
           'Conversas organizadas por família',
-          'Conteúdos de apoio compartilhados direto pelo app',
-          'Histórico das conversas sempre à mão',
+          'Conteúdos de apoio compartilhados pelo app',
+          'Histórico sempre à mão',
         ],
       },
       {
         id: 'financeiro',
         icon: 'wallet' as IconName,
         title: 'Financeiro',
-        summary:
-          'Pagamentos e recebimentos da consultoria organizados no mesmo lugar em que você acompanha as famílias.',
-        includesTitle: 'O que você encontra aqui',
+        summary: 'Pagamentos e recebimentos organizados.',
+        includesTitle: 'Inclui',
         includes: [
-          'Visão dos valores a receber e já recebidos',
+          'Valores a receber e já recebidos',
           'Registro de pagamentos em poucos passos',
-          'Fechamento do dia e do mês mais transparente',
+          'Fechamento do mês mais transparente',
         ],
       },
     ],
     explore: 'Ver recursos',
     hide: 'Ocultar recursos',
-    note: 'Os recursos apresentados refletem o protótipo do app em desenvolvimento — nomes, telas e funcionalidades podem mudar até o lançamento.',
+    note: 'Recursos do protótipo em desenvolvimento — nomes e telas podem mudar até o lançamento.',
   },
 
   journey: {
@@ -227,8 +217,7 @@ export const ptBR: SiteContent = {
     eyebrow: 'Como Funciona',
     titleLead: 'Um dia de acompanhamento, ',
     titleEm: 'passo a passo.',
-    intro:
-      'O Somnaris acompanha o ritmo real da consultoria, do começo ao fim do dia. Veja como o app se encaixa na sua rotina.',
+    intro: 'O app acompanha o ritmo real da sua consultoria, do começo ao fim do dia.',
     photoAlt:
       'Uma pessoa adulta cobrindo uma criança com cuidado na cama, enquanto a luz quente do pôr do sol brilha através de cortinas translúcidas.',
     photoCaption: 'O dia rende mais.',
@@ -237,22 +226,22 @@ export const ptBR: SiteContent = {
     steps: [
       {
         title: 'Comece o dia pelo painel',
-        text: 'Ao abrir o app, você vê as famílias acompanhadas, os compromissos de hoje e as mensagens que esperam resposta — tudo em uma única visão.',
+        text: 'Famílias, compromissos de hoje e mensagens em uma única visão.',
       },
       {
-        title: 'Acompanhe de perto cada família',
-        text: 'Consulte o histórico, registre o que aconteceu e converse com os responsáveis no mesmo lugar, sem procurar informações em vários apps.',
+        title: 'Acompanhe cada família',
+        text: 'Histórico, registros e conversas no mesmo lugar.',
       },
       {
         title: 'Ajuste planos e rotinas',
-        text: 'Com os registros de sono em mãos, revise planos e rotinas sugeridas e faça ajustes com mais clareza para cada família.',
+        text: 'Revise planos e rotinas com os registros de sono em mãos.',
       },
       {
-        title: 'Feche o dia com tudo em ordem',
-        text: 'Registre pagamentos, organize os próximos compromissos e deixe o dia pronto para recomeçar leve, com cada família bem acompanhada.',
+        title: 'Feche o dia em ordem',
+        text: 'Registre pagamentos e organize os próximos compromissos.',
       },
     ],
-    note: 'O Somnaris está sendo construído em diálogo com a rotina real de consultoria — cada etapa acima faz parte do protótipo do app.',
+    note: 'O Somnaris está em desenvolvimento — cada etapa faz parte do protótipo do app.',
   },
 
   why: {
@@ -261,103 +250,53 @@ export const ptBR: SiteContent = {
     eyebrow: 'Por que a Somnaris',
     titleLead: 'Feito para quem cuida ',
     titleEm: 'do sono.',
-    intro:
-      'Mais do que um caderno digital, o Somnaris foi desenhado para o trabalho de quem consulta o sono — com clareza, praticidade e cuidado em cada detalhe.',
+    intro: 'Mais do que um caderno digital: um app desenhado para quem consulta o sono.',
     items: [
       {
         icon: 'compass' as IconName,
         title: 'Tudo em um só lugar',
-        text: 'Famílias, registros, planos, agenda, mensagens e financeiro deixam de viver em abas, cadernos e aplicativos diferentes.',
+        text: 'Famílias, registros, planos, agenda, mensagens e financeiro juntos.',
       },
       {
         icon: 'family' as IconName,
-        title: 'Cada família, um acompanhamento de perto',
-        text: 'A história completa de cada família fica organizada e fácil de consultar, do primeiro contato ao acompanhamento contínuo.',
+        title: 'Cada família de perto',
+        text: 'A história completa de cada família, fácil de consultar.',
       },
       {
         icon: 'feather' as IconName,
         title: 'Menos trabalho repetitivo',
-        text: 'Tarefas manuais do dia a dia ganham espaço para o que importa: escutar, orientar e cuidar.',
+        text: 'Mais tempo para escutar, orientar e cuidar.',
       },
       {
         icon: 'sliders' as IconName,
         title: 'Do seu jeito de consultar',
-        text: 'O app se adapta a diferentes formas de trabalhar e de acompanhar famílias, sem engessar a sua rotina.',
+        text: 'O app se adapta à sua rotina, sem engessar.',
       },
       {
         icon: 'chart' as IconName,
         title: 'Decisões com mais clareza',
-        text: 'Registros e histórico bem organizados ajudam você a enxergar a evolução de cada família e ajustar o plano no momento certo.',
+        text: 'Registros organizados mostram a evolução e guiam cada ajuste.',
       },
     ],
-  },
-
-  testimonials: {
-    phase: 'Início da Noite',
-    phaseIndex: '06',
-    eyebrow: 'Depoimentos',
-    titleLead: 'A voz de quem ',
-    titleEm: 'consulta o sono.',
-    intro:
-      'Estamos reunindo histórias de consultoras e consultores que acompanham a rotina de perto. Até que elas cheguem — com permissão — os cartões abaixo permanecem claramente marcados como exemplos.',
-    badge: 'Conteúdo de exemplo',
-    placeholderNote: 'Reservado para quem consulta o sono',
-    slides: [
-      {
-        id: 'placeholder-1',
-        index: '01',
-        quote:
-          'Depoimento de exemplo — a história real de uma consultora ou consultor aparecerá aqui assim que for compartilhada com permissão.',
-        attribution: 'Nome · área de atuação — exemplo',
-      },
-      {
-        id: 'placeholder-2',
-        index: '02',
-        quote:
-          'Depoimento de exemplo — este espaço está reservado para um relato autêntico sobre a rotina de consultoria com o Somnaris.',
-        attribution: 'Nome · tempo de atuação — exemplo',
-      },
-      {
-        id: 'placeholder-3',
-        index: '03',
-        quote:
-          'Depoimento de exemplo — aguardando um relato real e autorizado de uma pessoa que acompanha famílias pelo app.',
-        attribution: 'Nome — exemplo',
-      },
-    ],
-    disclosure:
-      'Nenhuma avaliação, nome, estatística ou endosso é exibido até que relatos reais e autorizados sejam fornecidos.',
-    prev: 'Depoimento anterior',
-    next: 'Próximo depoimento',
-    goTo: (index: string) => `Mostrar depoimento ${index}`,
-    carouselLabel: 'Histórias de consultoria — depoimentos de exemplo',
-    slideLabel: (current: number, total: number) => `${current} de ${total}`,
   },
 
   contact: {
     phase: 'Noite',
-    phaseIndex: '07',
+    phaseIndex: '06',
     eyebrow: 'Fale com a gente',
     titleLead: 'Vamos deixar a sua consultoria ',
     titleEm: 'mais leve.',
-    supporting:
-      'O Somnaris está sendo construído para a rotina real de quem consulta o sono. Conte o que você gostaria de ver no app — a sua opinião ajuda a moldar o que vem por aí.',
+    supporting: 'Conte o que você gostaria de ver no app. Sua opinião ajuda a moldar o que vem por aí.',
     cta: 'Quero conhecer o app',
-    hint: 'Abre um formulário curto — um exemplo até que os canais de contato da Somnaris sejam conectados.',
+    hint: 'Abre um formulário curto — exemplo até conectarmos os canais de contato.',
   },
 
   footer: {
-    description:
-      'A Somnaris é o app pensado para consultores de sono: famílias, registros, planos, agenda, mensagens e financeiro organizados em um só lugar, para mais tempo com quem importa.',
-    exploreTitle: 'Navegue',
     contactTitle: 'Contato',
     contact: [
       { label: 'E-mail', value: '[E-mail de exemplo]' },
       { label: 'Telefone', value: '[Telefone de exemplo]' },
-      { label: 'Localização', value: '[Cidade, país — exemplo]' },
-      { label: 'Horário', value: '[Horário de resposta — exemplo]' },
     ],
-    contactNote: 'Dados de contato de exemplo — a serem confirmados antes do lançamento.',
     socialTitle: 'Redes',
     socials: [
       { label: 'Instagram', tag: 'Em breve' },
@@ -368,13 +307,12 @@ export const ptBR: SiteContent = {
     privacy: 'Política de Privacidade',
     terms: 'Termos de Uso',
     copyright: (year: number) => `© ${year} Somnaris. Todos os direitos reservados.`,
-    madeWith: 'Feito com cuidado para quem cuida das noites.',
   },
 
   contactDialog: {
     title: 'Quero conhecer o Somnaris',
     intro:
-      'Conte um pouco sobre a sua rotina de consultoria e sobre o que você gostaria de ver no app. Este é um formulário de exemplo — nenhuma mensagem é enviada ainda.',
+      'Conte um pouco da sua rotina de consultoria. Este é um formulário de exemplo — nenhuma mensagem é enviada.',
     nameLabel: 'Seu nome',
     namePlaceholder: 'Nome e sobrenome',
     emailLabel: 'Endereço de e-mail',
@@ -389,8 +327,7 @@ export const ptBR: SiteContent = {
       'Prefiro não informar',
     ],
     messageLabel: 'O que você gostaria de ver no app?',
-    messagePlaceholder:
-      'Algumas linhas sobre a sua rotina de consultoria e o que ajudaria no seu dia a dia…',
+    messagePlaceholder: 'Algumas linhas sobre a sua rotina e o que ajudaria no dia a dia…',
     submit: 'Enviar mensagem',
     close: 'Fechar',
     errors: {
@@ -398,11 +335,10 @@ export const ptBR: SiteContent = {
       email: 'Por favor, insira um endereço de e-mail válido.',
       message: 'Por favor, escreva uma breve mensagem (pelo menos 10 caracteres).',
     },
-    demoNotice:
-      'Formulário de exemplo: as mensagens ainda não são transmitidas. Quando os canais de contato da Somnaris forem conectados, as mensagens chegarão até a equipe.',
+    demoNotice: 'Formulário de exemplo: as mensagens ainda não são transmitidas.',
     successTitle: 'Obrigado por compartilhar.',
     successBody:
-      'Este formulário de demonstração ainda não está conectado a uma caixa de entrada real, então sua mensagem não foi enviada. Quando o contato for conectado aqui, as mensagens chegarão até a equipe Somnaris.',
+      'Este formulário de demonstração ainda não está conectado a uma caixa de entrada. Quando o contato for conectado, as mensagens chegarão até a equipe Somnaris.',
     successClose: 'Voltar para a página',
   },
 

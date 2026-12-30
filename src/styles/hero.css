@@ -7,7 +7,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding: calc(var(--header-h) + 46px) 0 96px;
+  padding: calc(var(--header-h) + 40px) 0 84px;
   /* Rotated orbit/slot squares of the dial would otherwise widen the page on
      small screens and trigger mobile shrink-to-fit. */
   overflow: hidden;
@@ -26,15 +26,15 @@
 }
 
 .hero__eyebrow {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .hero__title {
-  font-size: clamp(2.35rem, 4.4vw, 4rem);
-  line-height: 1.04;
+  font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  line-height: 1.05;
   letter-spacing: -0.028em;
   font-weight: 470;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .hero__line {
@@ -78,11 +78,11 @@
 }
 
 .hero__lede {
-  font-size: clamp(1.02rem, 1.25vw, 1.16rem);
-  line-height: 1.7;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.64;
   color: var(--soft);
-  max-width: 44ch;
-  margin-bottom: 34px;
+  max-width: 40ch;
+  margin-bottom: 28px;
 }
 
 .hero__actions {
@@ -605,7 +605,7 @@
 
 @media (max-width: 560px) {
   .hero {
-    padding-bottom: 96px;
+    padding-bottom: 84px;
   }
 
   .hero__eyebrow {
@@ -616,13 +616,13 @@
   }
 
   .hero__title {
-    font-size: clamp(2.1rem, 10.4vw, 2.8rem);
-    margin-bottom: 18px;
+    font-size: clamp(1.85rem, 8.8vw, 2.5rem);
+    margin-bottom: 16px;
   }
 
   .hero__lede {
-    margin-bottom: 28px;
-    font-size: 0.99rem;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
   }
 
   .hero__actions {
