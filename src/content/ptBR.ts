@@ -41,7 +41,7 @@ export const ptBR: SiteContent = {
   nav: [
     { id: 'home', label: 'Início', mood: 'morning' as MoodId },
     { id: 'about', label: 'Sobre', mood: 'daylight' as MoodId },
-    { id: 'why', label: 'Por que a Somnaris', mood: 'afternoon' as MoodId },
+    { id: 'why', label: 'O App', mood: 'afternoon' as MoodId },
     { id: 'journey', label: 'Como Funciona', mood: 'sunset' as MoodId },
     { id: 'contact', label: 'Contato', mood: 'night' as MoodId },
   ],
@@ -72,7 +72,7 @@ export const ptBR: SiteContent = {
     titleLine2: ['Menos rotina manual. ', 'Mais cuidado.'],
     supporting: 'Famílias, registros, planos, agenda, mensagens e financeiro em um só app.',
     primaryCta: 'Quero conhecer o app',
-    secondaryCta: 'Por que a Somnaris',
+    secondaryCta: 'O App',
     scrollHint: 'Role para acompanhar o dia',
     watermark: 'Somnaris',
   },
@@ -149,7 +149,7 @@ export const ptBR: SiteContent = {
   why: {
     phase: 'Tarde',
     phaseIndex: '03',
-    eyebrow: 'Por que a Somnaris',
+    eyebrow: 'O App',
     titleLead: 'Feito para quem cuida ',
     titleEm: 'do sono.',
     intro: 'Mais do que um caderno digital: um app desenhado para quem consulta o sono.',
