@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { cssVars } from '../lib/math'
 import { scrollToSection } from '../lib/scroll'
 import { DayDial } from './DayDial'
-import { CloudShape, CrescentShape, Icon } from './Icons'
+import { BrandMark, CloudShape, Icon } from './Icons'
 
 interface HeroProps {
   onOpenContact: () => void
@@ -118,7 +118,7 @@ export function Hero({ onOpenContact }: HeroProps) {
             </span>
             <span className="float float--crescent" style={cssVars({ '--depth': 18, '--dur': '8.5s', '--delay': '-3.5s' })}>
               <span className="float__inner">
-                <CrescentShape />
+                <BrandMark />
               </span>
             </span>
             <span className="float float--star" style={cssVars({ '--depth': 26, '--dur': '6.5s', '--delay': '-0.5s' })}>

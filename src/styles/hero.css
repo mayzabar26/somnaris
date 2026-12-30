@@ -160,7 +160,8 @@
   animation: floaty var(--dur, 8s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
-.float__inner > svg {
+.float__inner > svg,
+.float__inner > img {
   width: 100%;
   height: auto;
 }
@@ -193,7 +194,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 32% 28%,
-    #fff8ec 0%,
+    #fff6fb 0%,
     color-mix(in srgb, var(--accent-2) 66%, #fff) 46%,
     var(--accent) 100%
   );
@@ -204,14 +205,13 @@
 
 .float--crescent {
   bottom: 5%;
-  left: 0%;
-  width: clamp(46px, 4.6vw, 66px);
-  color: color-mix(in srgb, var(--accent-2) 82%, #fff);
+  left: -1%;
+  width: clamp(52px, 5.2vw, 74px);
   filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--shadow) 48%, transparent));
 }
 
-.float--crescent .float__inner > svg {
-  transform: rotate(-18deg);
+.float--crescent .float__inner > img {
+  transform: rotate(-10deg);
 }
 
 .float--star {
@@ -461,11 +461,11 @@
   gap: 8px;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, #1f140d 62%, transparent);
+  background: color-mix(in srgb, #1d1230 62%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #fff8ee;
+  color: #fff5fa;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;

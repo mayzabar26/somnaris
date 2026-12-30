@@ -13,6 +13,8 @@ export type IconName =
   | 'feather'
   | 'sliders'
   | 'sprout'
+  | 'calendar'
+  | 'wallet'
 
 export type UiIconName =
   | IconName
@@ -124,6 +126,24 @@ const ICONS: Record<UiIconName, ReactNode> = {
       <path d="M7.4 20.6h9.2" />
     </>
   ),
+  calendar: (
+    <>
+      <rect x="3.8" y="5.2" width="16.4" height="14.8" rx="3.2" />
+      <path d="M3.8 9.8h16.4" />
+      <path d="M8.2 3.2v3.4" />
+      <path d="M15.8 3.2v3.4" />
+      <path d="M8.4 13.8h2.2" />
+      <path d="M13.4 13.8h2.2" />
+      <path d="M8.4 16.9h2.2" />
+    </>
+  ),
+  wallet: (
+    <>
+      <path d="M4 7.6A2.6 2.6 0 0 1 6.6 5h10.2A2.6 2.6 0 0 1 19.4 7.6v10.2a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 17.8Z" />
+      <path d="M4 9.2h12.4a2 2 0 0 1 2 2v2.4a2 2 0 0 1-2 2H4" />
+      <circle cx="15.6" cy="12.4" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
   arrowRight: (
     <>
       <path d="M4 12h15.2" />
@@ -203,23 +223,15 @@ export function Icon({ name, className, strokeWidth = 1.6 }: IconProps) {
 
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg
+    <img
       className={className}
-      viewBox="0 0 32 32"
-      fill="none"
+      src="/images/brand-mark.png"
+      width={363}
+      height={347}
+      alt=""
       aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M20.4 3.2a13 13 0 1 0 8.4 22.2A10.8 10.8 0 1 1 20.4 3.2Z"
-        fill="currentColor"
-      />
-      <path
-        d="M22.6 8.4l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z"
-        fill="currentColor"
-        opacity="0.85"
-      />
-    </svg>
+      draggable={false}
+    />
   )
 }
 

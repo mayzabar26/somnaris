@@ -126,7 +126,7 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #fff6e3;
+  background: #fff2f7;
   opacity: var(--dim);
   animation: twinkle var(--dur, 5s) ease-in-out calc(var(--delay, 0s) * -1) infinite alternate;
 }

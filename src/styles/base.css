@@ -17,28 +17,38 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
   --header-h: 76px;
 
+  /* Brand palette (extracted from the Somnaris symbol & wordmark) */
+  --brand-purple: #5F2FA6;
+  --brand-purple-deep: #5A2CA3;
+  --brand-violet: #8450B3;
+  --brand-orchid: #B869A9;
+  --brand-pink: #EE8A9F;
+  --brand-wordmark: #65509D;
+  --brand-gradient: linear-gradient(125deg, #5A2CA3 0%, #8450B3 38%, #C470A8 70%, #EE8A9F 100%);
+  --brand-chip: linear-gradient(145deg, #ffffff 0%, #f4ecfd 60%, #ece2fa 100%);
+
   /* Morning fallback palette (also used before JS boots) */
-  --bg: rgba(251, 243, 231, 1);
-  --bg-alt: rgba(248, 223, 197, 1);
-  --text: rgba(58, 42, 33, 1);
-  --soft: rgba(117, 94, 76, 1);
-  --accent: rgba(216, 112, 63, 1);
-  --accent-text: rgba(166, 75, 38, 1);
-  --accent-2: rgba(239, 180, 92, 1);
-  --surface: rgba(255, 251, 244, 0.6);
-  --surface-strong: rgba(255, 251, 244, 0.9);
-  --line: rgba(58, 42, 33, 0.13);
-  --btn-bg: rgba(58, 42, 33, 1);
-  --btn-text: rgba(255, 246, 234, 1);
-  --glow-a: rgba(255, 186, 112, 0.55);
-  --glow-b: rgba(255, 228, 172, 0.5);
-  --shadow: rgba(58, 42, 33, 0.22);
+  --bg: rgba(251, 241, 243, 1);
+  --bg-alt: rgba(246, 217, 224, 1);
+  --text: rgba(51, 32, 58, 1);
+  --soft: rgba(107, 78, 112, 1);
+  --accent: rgba(123, 63, 168, 1);
+  --accent-text: rgba(94, 42, 143, 1);
+  --accent-2: rgba(238, 138, 159, 1);
+  --surface: rgba(255, 250, 252, 0.62);
+  --surface-strong: rgba(255, 250, 252, 0.92);
+  --line: rgba(51, 32, 58, 0.14);
+  --btn-bg: rgba(51, 32, 58, 1);
+  --btn-text: rgba(255, 245, 247, 1);
+  --glow-a: rgba(238, 138, 159, 0.42);
+  --glow-b: rgba(196, 168, 240, 0.45);
+  --shadow: rgba(51, 32, 58, 0.22);
   --n-stars: 0;
   --n-clouds: 0.55;
   --n-sun: 1;
   --dial-angle: -135deg;
   --scroll: 0;
-  --error: color-mix(in srgb, #e0533f 72%, var(--text));
+  --error: color-mix(in srgb, #d63a63 72%, var(--text));
 }
 
 /* ---------------------------------------------------------------------------
@@ -58,7 +68,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  background-color: #fbf3e7;
+  background-color: #fbf1f3;
 }
 
 body {

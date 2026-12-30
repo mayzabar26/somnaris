@@ -40,14 +40,14 @@ export const MOOD_META: Record<MoodId, MoodMeta> = {
 
 /** Accent swatch for each mood, used for nav hover/active dots and dial stations. */
 export const MOOD_DOT: Record<MoodId, string> = {
-  morning: '#E08A5B',
-  daylight: '#4C9FBE',
-  afternoon: '#5FA58C',
-  golden: '#E5A457',
-  sunset: '#D97757',
-  twilight: '#B7A6F0',
-  evening: '#B7A6F0',
-  night: '#E6C58E',
+  morning: '#B062A0',
+  daylight: '#7A5AC8',
+  afternoon: '#9A6BD0',
+  golden: '#D07FA8',
+  sunset: '#C06AA8',
+  twilight: '#F79BB0',
+  evening: '#B9A2F2',
+  night: '#F598AE',
 }
 
 /** Dial station angle (deg, clockwise from upright) for each mood. */

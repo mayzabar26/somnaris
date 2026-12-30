@@ -4,7 +4,7 @@ import { cssVars } from '../lib/math'
 import { Icon } from './Icons'
 import { PhaseTag } from './PhaseTag'
 
-const SPAN_PATTERN = ['wide', 'wide', 'third', 'third', 'third'] as const
+const SPAN_PATTERN = ['wide', 'wide', 'third', 'third', 'third', 'wide', 'wide'] as const
 
 export function Approach() {
   const approach = content.approach

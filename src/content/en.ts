@@ -8,14 +8,14 @@ import type { MoodId } from '../theme/moods'
  */
 export const en = {
   meta: {
-    title: 'Somnaris — Children’s Sleep Management & Gentle Routines',
+    title: 'Somnaris — The App for Sleep Consultants',
     description:
-      'Somnaris offers personalized children’s sleep guidance to help families build age-appropriate routines, calmer bedtimes and more restful nights.',
+      'Somnaris is the app that organises a sleep consultant’s day-to-day work: families, sleep logs, plans, calendar, messages and finances in one place.',
   },
 
   brand: {
     name: 'Somnaris',
-    tagline: 'Children’s sleep management',
+    tagline: 'The sleep consultant’s app',
   },
 
   moods: {
@@ -41,26 +41,26 @@ export const en = {
   nav: [
     { id: 'home', label: 'Home', mood: 'morning' as MoodId },
     { id: 'about', label: 'About', mood: 'daylight' as MoodId },
-    { id: 'approach', label: 'Our Approach', mood: 'afternoon' as MoodId },
-    { id: 'journey', label: 'Sleep Journey', mood: 'sunset' as MoodId },
+    { id: 'approach', label: 'The App', mood: 'afternoon' as MoodId },
+    { id: 'journey', label: 'How It Works', mood: 'sunset' as MoodId },
     { id: 'testimonials', label: 'Testimonials', mood: 'evening' as MoodId },
     { id: 'contact', label: 'Contact', mood: 'night' as MoodId },
   ],
 
   header: {
-    cta: 'Start Your Journey',
-    ctaShort: 'Start',
+    cta: 'I want to know more',
+    ctaShort: 'Learn more',
   },
 
   dial: {
     ariaLabel: 'The Somnaris day dial. Choose a moment of the day to travel there.',
     photoAlt:
       'A young child sleeping peacefully in soft morning light beside a sunlit window with linen curtains.',
-    caption: 'A day, gently balanced',
+    caption: 'A consultant’s whole day',
     stations: [
       { mood: 'morning' as MoodId, label: 'Morning', hint: 'Home', target: 'home', icon: 'sunrise' as IconName },
       { mood: 'daylight' as MoodId, label: 'Daylight', hint: 'About', target: 'about', icon: 'sun' as IconName },
-      { mood: 'sunset' as MoodId, label: 'Sunset', hint: 'Sleep Journey', target: 'journey', icon: 'sunset' as IconName },
+      { mood: 'sunset' as MoodId, label: 'Sunset', hint: 'How It Works', target: 'journey', icon: 'sunset' as IconName },
       { mood: 'night' as MoodId, label: 'Night', hint: 'Contact', target: 'contact', icon: 'moon' as IconName },
     ],
     stationAria: (label: string, hint: string) => `${label} — go to ${hint}`,
@@ -68,13 +68,13 @@ export const en = {
 
   hero: {
     phase: 'Morning',
-    eyebrow: 'Children’s sleep management',
-    titleLine1: ['Better Sleep for ', 'Little Ones.'],
-    titleLine2: ['More Peace for the ', 'Whole Family.'],
+    eyebrow: 'For sleep consultants',
+    titleLine1: ['The app built for ', 'sleep consultants.'],
+    titleLine2: ['Less busywork. ', 'More care.'],
     supporting:
-      'Personalized sleep guidance to help your child develop healthier sleep habits and help your family find more restful nights.',
-    primaryCta: 'Start Your Sleep Journey',
-    secondaryCta: 'Discover Our Approach',
+      'Families, sleep logs, plans, calendar, messages and finances in one app — so you can stay close to every family and focus on what matters most: sleep.',
+    primaryCta: 'I want to see the app',
+    secondaryCta: 'See what’s inside',
     scrollHint: 'Scroll to follow the day',
     watermark: 'Somnaris',
   },
@@ -83,185 +83,211 @@ export const en = {
     phase: 'Daylight',
     phaseIndex: '02',
     eyebrow: 'About Somnaris',
-    titleLead: 'Every Child Has Their ',
-    titleEm: 'Own Rhythm.',
+    titleLead: 'Your practice deserves a lighter ',
+    titleEm: 'routine.',
     paragraphs: [
-      'Somnaris was created around a simple belief: sleep is not a rule to enforce, but a rhythm to discover. Every child brings their own temperament, pace and way of settling — and every family has its own real, busy, wonderful life.',
-      'We help parents understand what is shaping their child’s sleep and translate it into a clear, age-appropriate plan: consistent routines, a calmer sleep environment and gentle bedtime habits the whole family can keep.',
+      'Somnaris was born inside the real routine of sleep consultants: scattered calendars, notes and spreadsheets, messages piling up and families who deserve genuine attention. The app brings it all together in one place designed around a consultant’s day.',
+      'From first contact to ongoing follow-up, every family gets a complete, organised story — and you get time back for what makes the difference: listening, guiding and following progress closely.',
     ],
     values: [
       {
         icon: 'compass' as IconName,
-        title: 'Personalized, never prescriptive',
-        text: 'Guidance shaped around your child’s age, stage, temperament and your family’s daily rhythm.',
+        title: 'Designed for your routine',
+        text: 'Every screen starts from how consultants actually work: few taps, clear information and no busywork.',
       },
       {
         icon: 'family' as IconName,
-        title: 'Family-centered by design',
-        text: 'Parents and caregivers are part of the plan, so the routine holds whoever is tucking in tonight.',
+        title: 'Every family, in full',
+        text: 'Each family’s history, logs, plans and conversations in one place, easy to find when you need them.',
       },
       {
-        icon: 'sprout' as IconName,
-        title: 'Built to last',
-        text: 'We aim for habits that stay useful as your child grows — not quick fixes that fade in a week.',
+        icon: 'chart' as IconName,
+        title: 'Progress you can see',
+        text: 'Sleep logs and week-by-week follow-up help you show progress and adjust the plan with confidence.',
       },
     ],
     imageMainAlt:
       'A parent and child reading a picture book together on a window seat in soft daylight.',
     imageDetailAlt:
       'A calm nursery corner with a wooden crib, a sage knitted blanket and a cloud mobile.',
-    badgeText: 'Gentle · Steady · Yours · Gentle · Steady · Yours · ',
-    badgeCenter: 'rhythm',
-    detailCaption: 'For every age and stage',
+    badgeText: 'Care · Practice · Presence · Care · Practice · Presence · ',
+    badgeCenter: 'sleep',
+    detailCaption: 'For those who care for sleep',
   },
 
   approach: {
     phase: 'Afternoon',
     phaseIndex: '03',
-    eyebrow: 'Our Approach',
-    titleLead: 'Support Shaped Around Your Family’s ',
-    titleEm: 'Days — and Nights.',
+    eyebrow: 'The App',
+    titleLead: 'Everything your practice needs, in ',
+    titleEm: 'one app.',
     intro:
-      'Every family begins in a different place. These are the ways we can work together, each one shaped around your child’s age, your routines and what feels right for your home.',
+      'Meet the Somnaris features: every part of the app is designed to take the weight off manual work and leave more room for following up with families.',
     services: [
       {
-        id: 'consultations',
-        icon: 'chat' as IconName,
-        title: 'Personalized Sleep Consultations',
+        id: 'painel',
+        icon: 'compass' as IconName,
+        title: 'Daily dashboard',
         summary:
-          'A thoughtful conversation about your child, your current routines and your goals, followed by recommendations shaped around your family.',
-        includesTitle: 'What this can include',
+          'Open the app and see what needs attention today: families in follow-up, appointments, messages and pending items in a single view.',
+        includesTitle: 'What you’ll find here',
         includes: [
-          'A gentle review of your child’s sleep patterns and daily rhythm',
-          'A written summary of observations and suggested next steps',
-          'Time for your questions and for the details that matter to you',
+          'An overview of families and ongoing follow-ups',
+          'Today’s appointments and messages highlighted',
+          'Shortcuts to log, reply and plan without losing time',
         ],
       },
       {
-        id: 'routines',
-        icon: 'sun' as IconName,
-        title: 'Healthy Sleep Routines',
-        summary:
-          'Age-appropriate rhythms for naps, meals, play and bedtime that fit your child’s stage and your household’s real days.',
-        includesTitle: 'What this can include',
-        includes: [
-          'A simple daily rhythm built around your child’s age',
-          'Practical ways to make transitions, like naps, feel easier',
-          'Ideas that flex on busy or unusual days',
-        ],
-      },
-      {
-        id: 'habits',
-        icon: 'sparkles' as IconName,
-        title: 'Bedtime Habit Guidance',
-        summary:
-          'Calm, repeatable cues that help your child feel safe, understood and ready for sleep.',
-        includesTitle: 'What this can include',
-        includes: [
-          'A short, soothing wind-down sequence',
-          'Ways to make the sleep space feel secure and restful',
-          'Gentle responses to common bedtime protests or stalling',
-        ],
-      },
-      {
-        id: 'family',
+        id: 'familias',
         icon: 'family' as IconName,
-        title: 'Family Sleep Support',
+        title: 'Families',
         summary:
-          'Practical, judgment-free guidance for parents and caregivers, so everyone responds to sleep in the same warm, consistent way.',
-        includesTitle: 'What this can include',
+          'Every family with its full story: details, contacts, logs, plans and conversations organised together.',
+        includesTitle: 'What you’ll find here',
         includes: [
-          'Clear routines everyone at home can follow',
-          'Ways to share the load of nights and bedtimes',
-          'Grounding for grandparents, sitters and other caregivers',
+          'Family list with search and filters',
+          'Adding a new family in a few steps',
+          'A family page bringing history and follow-up together',
         ],
       },
       {
-        id: 'followup',
-        icon: 'chart' as IconName,
-        title: 'Follow-up & Progress Monitoring',
+        id: 'agenda',
+        icon: 'calendar' as IconName,
+        title: 'Calendar',
         summary:
-          'Check-ins as your new routine finds its feet, with thoughtful adjustments as your child grows and life changes.',
-        includesTitle: 'What this can include',
+          'Consultations, follow-ups and reminders in a clear weekly calendar, so no appointment slips through.',
+        includesTitle: 'What you’ll find here',
         includes: [
-          'Regular touchpoints to see what is working',
-          'Small, timely adjustments to the plan',
-          'Encouragement and problem-solving when things wobble',
+          'Weekly view of consultations and follow-ups',
+          'Quick creation of new appointments',
+          'Upcoming appointments highlighted on the daily dashboard',
+        ],
+      },
+      {
+        id: 'registros',
+        icon: 'moon' as IconName,
+        title: 'Sleep logs',
+        summary:
+          'A sleep diary for each family, with entries organised day by day to follow each child’s real routine.',
+        includesTitle: 'What you’ll find here',
+        includes: [
+          'Sleep entries added and reviewed per family',
+          'History organised across the weeks',
+          'Concrete groundwork for every conversation and adjustment',
+        ],
+      },
+      {
+        id: 'planos',
+        icon: 'sparkles' as IconName,
+        title: 'Sleep plans',
+        summary:
+          'Plans and suggested routines for each family, clearly structured and easy to review with caregivers.',
+        includesTitle: 'What you’ll find here',
+        includes: [
+          'Sleep plans organised by family',
+          'Suggested routines to support everyday life at home',
+          'Room to record guidance and next steps',
+        ],
+      },
+      {
+        id: 'mensagens',
+        icon: 'chat' as IconName,
+        title: 'Messages & content',
+        summary:
+          'Talk to each family in one place and share supportive content without switching between several apps.',
+        includesTitle: 'What you’ll find here',
+        includes: [
+          'Conversations organised by family',
+          'Supportive content shared straight from the app',
+          'Conversation history always at hand',
+        ],
+      },
+      {
+        id: 'financeiro',
+        icon: 'wallet' as IconName,
+        title: 'Finances',
+        summary:
+          'Payments and income from your practice organised in the same place where you follow your families.',
+        includesTitle: 'What you’ll find here',
+        includes: [
+          'A view of amounts due and already received',
+          'Recording payments in a few steps',
+          'A clearer close to the day and the month',
         ],
       },
     ],
-    explore: 'Explore details',
-    hide: 'Hide details',
-    note: 'Service details are confirmed together during your first conversation — nothing here is a prescription or a promise of a particular outcome.',
+    explore: 'Explore features',
+    hide: 'Hide features',
+    note: 'The features shown reflect the app prototype in development — names, screens and functionality may change before launch.',
   },
 
   journey: {
     phase: 'Sunset',
     phaseIndex: '04',
-    eyebrow: 'The Sleep Journey',
-    titleLead: 'From Busy Days to ',
-    titleEm: 'Calm Nights.',
+    eyebrow: 'How It Works',
+    titleLead: 'A day of follow-up, ',
+    titleEm: 'step by step.',
     intro:
-      'Rest doesn’t begin at bedtime — it is shaped by the whole day. Here is how we walk alongside your family, one gentle step at a time.',
+      'Somnaris follows the real rhythm of a sleep practice, from the start of the day to the end. Here is how the app fits into your routine.',
     photoAlt:
       'A parent gently tucking a child into bed while warm sunset light glows through sheer curtains.',
-    photoCaption: 'The day softens. The routine begins.',
-    arcAriaLabel: 'Four stages of the Somnaris sleep journey, moving from left to right',
+    photoCaption: 'The day goes further.',
+    arcAriaLabel: 'Four stages of a day of follow-up with Somnaris, moving from left to right',
     stepWord: 'Step',
     steps: [
       {
-        title: 'Understanding current sleep patterns',
-        text: 'We begin by listening — your child’s age, days, naps, bedtime and what happens when everyone is tired. No judgment, just a clear picture of where you are.',
+        title: 'Start the day on the dashboard',
+        text: 'Open the app to see the families in follow-up, today’s appointments and the messages waiting for a reply — all in one view.',
       },
       {
-        title: 'Creating an age-appropriate routine',
-        text: 'Together we shape a rhythm that fits your child’s stage and your family’s real life — simple enough to keep, flexible enough to live with.',
+        title: 'Stay close to every family',
+        text: 'Review history, log what happened and talk to caregivers in the same place, without hunting for information across apps.',
       },
       {
-        title: 'Establishing calming bedtime habits',
-        text: 'A short, repeatable wind-down that signals to your child that sleep is on its way: the same gentle steps, in the same reassuring order.',
+        title: 'Adjust plans and routines',
+        text: 'With sleep logs at hand, review plans and suggested routines and make clearer adjustments for each family.',
       },
       {
-        title: 'Supporting the family as the routine develops',
-        text: 'We stay alongside you while the routine settles in — adjusting gently as your child grows, and celebrating the quieter nights along the way.',
+        title: 'Close the day with everything in order',
+        text: 'Record payments, organise upcoming appointments and leave the day ready to start light again, with every family well looked after.',
       },
     ],
-    note: 'Progress is rarely a straight line — and that is expected.',
+    note: 'Somnaris is being built in dialogue with real consulting routines — each stage above is part of the app prototype.',
   },
 
   why: {
     phase: 'Twilight',
     phaseIndex: '05',
     eyebrow: 'Why Somnaris',
-    titleLead: 'Thoughtful Support, ',
-    titleEm: 'Made to Last.',
+    titleLead: 'Built for those who care ',
+    titleEm: 'for sleep.',
     intro:
-      'Sleep is woven into the whole day. We connect daytime rhythm with evening calm — always with your family’s real life at the center.',
+      'More than a digital notebook, Somnaris is designed for the work of sleep consultants — with clarity, practicality and care in every detail.',
     items: [
       {
         icon: 'compass' as IconName,
-        title: 'Personalized guidance',
-        text: 'Recommendations are shaped around your child’s age, temperament and your family’s daily rhythm — never copied from a generic template.',
+        title: 'Everything in one place',
+        text: 'Families, logs, plans, calendar, messages and finances stop living across tabs, notebooks and different apps.',
       },
       {
         icon: 'family' as IconName,
-        title: 'A family-centered approach',
-        text: 'Parents and caregivers are partners in the plan, so everyone feels confident and involved.',
+        title: 'Close follow-up for every family',
+        text: 'Each family’s complete story stays organised and easy to review, from first contact to ongoing follow-up.',
       },
       {
         icon: 'feather' as IconName,
-        title: 'Practical and realistic routines',
-        text: 'Simple routines that fit real mornings, real naps and real evenings — not perfect ones.',
+        title: 'Less repetitive work',
+        text: 'Manual day-to-day tasks give way to what matters: listening, guiding and caring.',
       },
       {
         icon: 'sliders' as IconName,
-        title: 'Support adapted to each family’s needs',
-        text: 'Some families need a full routine reset; others simply want a calm second opinion. Support flexes to what you need.',
+        title: 'Your own way of consulting',
+        text: 'The app adapts to different ways of working and supporting families, without forcing your routine into a rigid mould.',
       },
       {
-        icon: 'sprout' as IconName,
-        title: 'A focus on sustainable sleep habits',
-        text: 'We build habits your child can carry as they grow — gentle, consistent and made to last.',
+        icon: 'chart' as IconName,
+        title: 'Clearer decisions',
+        text: 'Well-organised logs and history help you see each family’s progress and adjust the plan at the right moment.',
       },
     ],
   },
@@ -270,33 +296,33 @@ export const en = {
     phase: 'Early Night',
     phaseIndex: '06',
     eyebrow: 'Testimonials',
-    titleLead: 'Family Stories, ',
-    titleEm: 'Shared With Care.',
+    titleLead: 'Voices from those who ',
+    titleEm: 'consult on sleep.',
     intro:
-      'We are gathering stories from the families we support. Until those arrive — with permission — the cards below stay clearly marked as placeholders.',
+      'We are gathering stories from consultants who follow families closely. Until those arrive — with permission — the cards below stay clearly marked as placeholders.',
     badge: 'Placeholder content',
-    placeholderNote: 'Reserved for a Somnaris family',
+    placeholderNote: 'Reserved for a Somnaris consultant',
     slides: [
       {
         id: 'placeholder-1',
         index: '01',
         quote:
-          'Placeholder testimonial — a real family’s story will appear here once it has been shared with permission.',
-        attribution: 'Parent name · Child’s age — placeholder',
+          'Placeholder testimonial — a real consultant’s story will appear here once it has been shared with permission.',
+        attribution: 'Name · area of practice — placeholder',
       },
       {
         id: 'placeholder-2',
         index: '02',
         quote:
-          'Placeholder testimonial — this space is reserved for authentic feedback about calmer bedtimes and daily routines.',
-        attribution: 'Caregiver name · Child’s age — placeholder',
+          'Placeholder testimonial — this space is reserved for authentic feedback about running a sleep practice with Somnaris.',
+        attribution: 'Name · years in practice — placeholder',
       },
       {
         id: 'placeholder-3',
         index: '03',
         quote:
-          'Placeholder testimonial — awaiting a real, permissioned quote from a family we have supported.',
-        attribution: 'Family name — placeholder',
+          'Placeholder testimonial — awaiting a real, permissioned quote from someone who supports families through the app.',
+        attribution: 'Name — placeholder',
       },
     ],
     disclosure:
@@ -304,7 +330,7 @@ export const en = {
     prev: 'Previous testimonial',
     next: 'Next testimonial',
     goTo: (index: string) => `Show testimonial ${index}`,
-    carouselLabel: 'Family stories — placeholder testimonials',
+    carouselLabel: 'Consulting stories — placeholder testimonials',
     slideLabel: (current: number, total: number) => `${current} of ${total}`,
   },
 
@@ -312,17 +338,17 @@ export const en = {
     phase: 'Night',
     phaseIndex: '07',
     eyebrow: 'Get in Touch',
-    titleLead: 'Let the Whole Family ',
-    titleEm: 'Rest a Little Easier.',
+    titleLead: 'Let’s make your practice ',
+    titleEm: 'lighter.',
     supporting:
-      'Take the first step toward a calmer bedtime routine and more peaceful nights.',
-    cta: 'Get in Touch',
-    hint: 'Opens a short contact form — a placeholder until Somnaris’ contact details are connected.',
+      'Somnaris is being built for the real routine of sleep consultants. Tell us what you would like to see in the app — your input helps shape what comes next.',
+    cta: 'I want to see the app',
+    hint: 'Opens a short form — a placeholder until Somnaris’ contact channels are connected.',
   },
 
   footer: {
     description:
-      'Somnaris helps families understand their child’s sleep and build gentle, age-appropriate routines for calmer bedtimes and more restful nights.',
+      'Somnaris is the app built for sleep consultants: families, logs, plans, calendar, messages and finances organised in one place, for more time with what matters.',
     exploreTitle: 'Explore',
     contactTitle: 'Contact',
     contact: [
@@ -335,37 +361,36 @@ export const en = {
     socialTitle: 'Follow',
     socials: [
       { label: 'Instagram', tag: 'Soon' },
-      { label: 'Pinterest', tag: 'Soon' },
-      { label: 'Facebook', tag: 'Soon' },
+      { label: 'LinkedIn', tag: 'Soon' },
+      { label: 'YouTube', tag: 'Soon' },
     ],
     socialAria: (label: string) => `${label} — link coming soon`,
     privacy: 'Privacy Policy',
     terms: 'Terms of Use',
     copyright: (year: number) => `© ${year} Somnaris. All rights reserved.`,
-    madeWith: 'Made with care for restful nights.',
+    madeWith: 'Made with care for those who care for the night.',
   },
 
   contactDialog: {
-    title: 'Start your sleep journey',
+    title: 'I want to see Somnaris',
     intro:
-      'Tell us a little about your family and what you would like help with. This is a placeholder form — no messages are sent yet.',
+      'Tell us a little about your consulting routine and what you would like to see in the app. This is a placeholder form — no messages are sent yet.',
     nameLabel: 'Your name',
     namePlaceholder: 'First and last name',
     emailLabel: 'Email address',
     emailPlaceholder: 'you@example.com',
-    ageLabel: 'Child’s age range',
+    ageLabel: 'How do you work today?',
     ageOptions: [
-      'Select an age range (optional)',
-      'Under 1',
-      '1–3 years',
-      '3–5 years',
-      '5–8 years',
-      '8+ years',
+      'Select an option (optional)',
+      'Independent consultant',
+      'Sleep team or clinic',
+      'I’m just starting out',
+      'Other',
       'Prefer not to say',
     ],
-    messageLabel: 'What would you like help with?',
+    messageLabel: 'What would you like to see in the app?',
     messagePlaceholder:
-      'A few lines about your child’s sleep, your routines and your goals…',
+      'A few lines about your consulting routine and what would help in your day-to-day…',
     submit: 'Send message',
     close: 'Close',
     errors: {
@@ -374,10 +399,10 @@ export const en = {
       message: 'Please add a short message (at least 10 characters).',
     },
     demoNotice:
-      'Placeholder form: messages are not transmitted yet. Once Somnaris’ contact details are connected, enquiries will reach the team’s inbox.',
-    successTitle: 'Thank you for reaching out.',
+      'Placeholder form: messages are not transmitted yet. Once Somnaris’ contact channels are connected, messages will reach the team.',
+    successTitle: 'Thank you for sharing.',
     successBody:
-      'This demonstration form is not connected to a live inbox yet, so your message was not sent. Once contact details are connected here, messages will reach the Somnaris team.',
+      'This demonstration form is not connected to a live inbox yet, so your message was not sent. Once contact is connected here, messages will reach the Somnaris team.',
     successClose: 'Back to the page',
   },
 
@@ -391,15 +416,15 @@ export const en = {
       sections: [
         {
           heading: 'Information we would collect',
-          body: 'Placeholder — this section will describe what information a future contact form or booking would collect and why.',
+          body: 'Placeholder — this section will describe what information a future contact form or app sign-up would collect and why.',
         },
         {
           heading: 'How information would be used',
-          body: 'Placeholder — this section will explain how family information would be handled and kept confidential.',
+          body: 'Placeholder — this section will explain how consultant and family information would be handled and kept confidential.',
         },
         {
           heading: 'Your choices',
-          body: 'Placeholder — this section will explain how families could access, correct or request deletion of their information.',
+          body: 'Placeholder — this section will explain how you could access, correct or request deletion of your information.',
         },
         {
           heading: 'Contact',
@@ -417,11 +442,11 @@ export const en = {
         },
         {
           heading: 'Nature of the content',
-          body: 'Placeholder — this section will clarify that general sleep information is not a substitute for personalized or medical advice.',
+          body: 'Placeholder — this section will clarify that general information about sleep and the app is not a substitute for personalized or medical advice.',
         },
         {
           heading: 'Intellectual property',
-          body: 'Placeholder — this section will describe ownership of text, imagery and branding on this site.',
+          body: 'Placeholder — this section will describe ownership of text, imagery, branding and the app on this site.',
         },
         {
           heading: 'Contact',
